@@ -1,2 +1,0 @@
-# CircuitHub
-College Electronics Marketplace
