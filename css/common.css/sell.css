@@ -1,0 +1,719 @@
+/* =========================================================
+   CIRCUITHUB - SELL COMPONENTS PAGE
+   Complete External CSS
+========================================================= */
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   BODY
+========================================================= */
+
+body {
+    margin: 0;
+    padding: 30px 45px 50px 45px;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background-color: #ffffff;
+
+    color: #142d5c;
+
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   MAIN HEADING - SELL YOUR COMPONENTS
+========================================================= */
+
+body > h1 {
+    color: rgb(8, 8, 139) !important;
+
+    font-size: 38px;
+
+    font-weight: 700;
+
+    text-align: center;
+
+    margin-top: 5px;
+    margin-bottom: 30px;
+
+    letter-spacing: -0.5px;
+}
+
+
+/* =========================================================
+   IMAGE
+========================================================= */
+
+body > center {
+    display: block;
+
+    width: 100%;
+}
+
+
+body > center img {
+    display: block;
+
+    width: 500px;
+    height: 250px;
+
+    max-width: 90%;
+
+    object-fit: contain;
+
+    margin: 0 auto 25px auto;
+}
+
+
+/* =========================================================
+   READY TO SELL HEADING
+========================================================= */
+
+body > h2 {
+    color: rgb(8, 8, 139) !important;
+
+    font-size: 30px;
+
+    font-weight: 700;
+
+    text-align: center;
+
+    margin-top: 20px;
+
+    margin-bottom: 12px;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+body > p {
+    color: #71809a;
+
+    font-size: 18px;
+
+    line-height: 1.6;
+
+    text-align: center;
+
+    margin: 0 auto;
+
+    max-width: 650px;
+}
+
+
+/* =========================================================
+   GOOGLE FORM SECTION
+========================================================= */
+
+.google-form-section {
+    width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    margin-top: 38px;
+
+    margin-bottom: 35px;
+}
+
+
+/* =========================================================
+   GOOGLE FORM CARD
+========================================================= */
+
+.form-box {
+    width: 88%;
+
+    max-width: 700px;
+
+    min-height: 270px;
+
+    background: #ffffff;
+
+    border: 1px solid #e6eaf0;
+
+    border-radius: 28px;
+
+    padding: 35px 35px 28px 35px;
+
+    text-align: center;
+
+    box-shadow:
+        0px 8px 25px rgba(20, 45, 92, 0.08);
+
+    position: relative;
+}
+
+
+/* =========================================================
+   LINK ICON CIRCLE
+========================================================= */
+
+.form-box::before {
+    content: "🔗";
+
+    width: 65px;
+
+    height: 65px;
+
+    margin: 0 auto 18px auto;
+
+    background-color: #e6f8ed;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 28px;
+}
+
+
+/* =========================================================
+   GOOGLE FORM HEADING
+========================================================= */
+
+.form-box h2 {
+    color: rgb(8, 8, 139) !important;
+
+    font-size: 28px;
+
+    font-weight: 600;
+
+    margin-top: 0;
+
+    margin-bottom: 12px;
+}
+
+
+/* =========================================================
+   GOOGLE FORM DESCRIPTION
+========================================================= */
+
+.form-box p {
+    color: #71809a;
+
+    font-size: 17px;
+
+    line-height: 1.55;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================================
+   GOOGLE FORM LINK CONTAINER
+========================================================= */
+
+.form-box center {
+    display: block;
+
+    width: 100%;
+
+    border-top: 1px solid #e5e8ed;
+
+    padding-top: 20px;
+
+    text-align: left;
+}
+
+
+/* =========================================================
+   GOOGLE FORM LINK
+========================================================= */
+
+.form-box a {
+    display: inline-block;
+
+    color: #1266c4;
+
+    background: transparent;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 0;
+
+    text-decoration: none;
+
+    font-size: 16px;
+
+    font-weight: 500;
+
+    line-height: 1.5;
+
+    word-break: break-all;
+
+    transition: 0.2s ease;
+}
+
+
+/* Globe icon */
+
+.form-box a::before {
+    content: "🌐";
+
+    margin-right: 10px;
+
+    font-size: 18px;
+}
+
+
+/* Link hover */
+
+.form-box a:hover {
+    color: #07549f;
+
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   GREEN HEADING
+========================================================= */
+
+body > h2[style*="24, 163, 24"] {
+    color: rgb(24, 163, 24) !important;
+
+    font-size: 26px;
+
+    font-weight: 700;
+
+    text-align: center;
+
+    margin-top: 35px;
+
+    margin-bottom: 12px;
+}
+
+
+/* =========================================================
+   GREEN SECTION DESCRIPTION
+========================================================= */
+
+body > h2[style*="24, 163, 24"] + p {
+    color: #56667d;
+
+    font-size: 17px;
+
+    line-height: 1.6;
+
+    max-width: 620px;
+
+    margin: 0 auto;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   SMALL ACTIONS - BIG IMPACT
+========================================================= */
+
+body > h4 {
+    color: rgb(24, 163, 24) !important;
+
+    font-size: 19px;
+
+    font-weight: 700;
+
+    text-align: center;
+
+    margin-top: 15px;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================================
+   FINAL OPEN GOOGLE FORM BUTTON
+========================================================= */
+
+body > a {
+    display: block;
+
+    width: 88%;
+
+    max-width: 700px;
+
+    margin: 25px auto 0 auto;
+
+    padding: 18px 20px;
+
+    background: #079447 !important;
+
+    color: #ffffff !important;
+
+    text-align: center;
+
+    text-decoration: none !important;
+
+    font-size: 21px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.4px;
+
+    border-radius: 16px !important;
+
+    box-shadow:
+        0px 8px 20px rgba(7, 148, 71, 0.20);
+
+    transition: all 0.3s ease;
+}
+
+
+/* External link icon */
+
+body > a::before {
+    content: "↗";
+
+    display: inline-block;
+
+    font-size: 28px;
+
+    margin-right: 15px;
+
+    vertical-align: -2px;
+}
+
+
+/* Button hover */
+
+body > a:hover {
+    background: #087d3a !important;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0px 12px 25px rgba(7, 148, 71, 0.30);
+}
+
+
+/* Button click */
+
+body > a:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   SUBTLE CIRCUIT BACKGROUND - RIGHT
+========================================================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+
+    right: -80px;
+
+    top: 120px;
+
+    width: 230px;
+
+    height: 420px;
+
+    opacity: 0.07;
+
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(
+            circle,
+            #3d70aa 2px,
+            transparent 3px
+        );
+
+    background-size: 45px 45px;
+
+    z-index: -1;
+}
+
+
+/* =========================================================
+   SUBTLE CIRCUIT BACKGROUND - LEFT
+========================================================= */
+
+body::after {
+    content: "";
+
+    position: fixed;
+
+    left: -100px;
+
+    top: 350px;
+
+    width: 200px;
+
+    height: 350px;
+
+    opacity: 0.05;
+
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(
+            circle,
+            #3d70aa 2px,
+            transparent 3px
+        );
+
+    background-size: 40px 40px;
+
+    z-index: -1;
+}
+
+
+/* =========================================================
+   TABLET RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 25px 20px 40px 20px;
+    }
+
+
+    body > h1 {
+        font-size: 30px;
+
+        margin-bottom: 25px;
+    }
+
+
+    body > center img {
+        width: 90%;
+
+        height: auto;
+    }
+
+
+    body > h2 {
+        font-size: 25px;
+    }
+
+
+    body > p {
+        font-size: 16px;
+
+        max-width: 550px;
+    }
+
+
+    .google-form-section {
+        margin-top: 30px;
+    }
+
+
+    .form-box {
+        width: 92%;
+
+        padding: 30px 22px;
+
+        border-radius: 23px;
+    }
+
+
+    .form-box::before {
+        width: 60px;
+
+        height: 60px;
+
+        font-size: 25px;
+    }
+
+
+    .form-box h2 {
+        font-size: 24px;
+    }
+
+
+    .form-box p {
+        font-size: 16px;
+    }
+
+
+    .form-box a {
+        font-size: 14px;
+    }
+
+
+    body > h2[style*="24, 163, 24"] {
+        font-size: 23px;
+    }
+
+
+    body > h2[style*="24, 163, 24"] + p {
+        font-size: 16px;
+    }
+
+
+    body > h4 {
+        font-size: 18px;
+    }
+
+
+    body > a {
+        width: 92%;
+
+        font-size: 18px;
+
+        padding: 17px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 20px 12px 30px 12px;
+    }
+
+
+    body > h1 {
+        font-size: 25px;
+
+        margin-bottom: 20px;
+    }
+
+
+    body > center img {
+        width: 100%;
+
+        height: auto;
+
+        margin-bottom: 20px;
+    }
+
+
+    body > h2 {
+        font-size: 22px;
+
+        margin-top: 15px;
+    }
+
+
+    body > p {
+        font-size: 15px;
+
+        line-height: 1.5;
+    }
+
+
+    .google-form-section {
+        margin-top: 25px;
+
+        margin-bottom: 30px;
+    }
+
+
+    .form-box {
+        width: 95%;
+
+        padding: 25px 15px;
+
+        border-radius: 20px;
+    }
+
+
+    .form-box::before {
+        width: 55px;
+
+        height: 55px;
+
+        font-size: 23px;
+
+        margin-bottom: 15px;
+    }
+
+
+    .form-box h2 {
+        font-size: 21px;
+    }
+
+
+    .form-box p {
+        font-size: 14px;
+
+        line-height: 1.5;
+    }
+
+
+    .form-box a {
+        font-size: 12px;
+    }
+
+
+    .form-box a::before {
+        font-size: 15px;
+
+        margin-right: 6px;
+    }
+
+
+    body > h2[style*="24, 163, 24"] {
+        font-size: 19px;
+
+        margin-top: 25px;
+    }
+
+
+    body > h2[style*="24, 163, 24"] + p {
+        font-size: 14px;
+
+        line-height: 1.5;
+    }
+
+
+    body > h4 {
+        font-size: 17px;
+
+        margin-bottom: 25px;
+    }
+
+
+    body > a {
+        width: 95%;
+
+        padding: 16px 10px;
+
+        font-size: 16px;
+
+        border-radius: 13px !important;
+    }
+
+
+    body > a::before {
+        font-size: 23px;
+
+        margin-right: 10px;
+    }
+}
