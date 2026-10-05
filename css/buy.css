@@ -1,0 +1,126 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f8f9fc;
+    color: #29254d;
+}
+
+.buy-header {
+    padding: 30px 40px 20px;
+}
+
+.buy-header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+.buy-header p {
+    color: #777;
+    margin-top: 8px;
+}
+
+.search-section {
+    display: flex;
+    gap: 15px;
+    padding: 0 40px 25px;
+}
+
+.search-section input,
+.search-section select {
+    padding: 13px 16px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: white;
+    font-size: 15px;
+}
+
+.search-section input {
+    width: 350px;
+}
+
+#productContainer {
+    padding: 10px 40px 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.product-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.product-card h2 {
+    margin: 15px 0 6px;
+    font-size: 21px;
+}
+
+.product-category {
+    color: #777;
+    font-size: 14px;
+}
+
+.product-price {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.seller-info {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+}
+
+.contact-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #29254d;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.contact-btn:hover {
+    opacity: 0.9;
+}
+
+@media (max-width: 600px) {
+    .buy-header,
+    .search-section,
+    #productContainer {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .search-section {
+        flex-direction: column;
+    }
+
+    .search-section input {
+        width: auto;
+    }
+}
+.back-link {
+    display: inline-block;
+    margin: 25px 40px 0;
+    color: #29254d;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
