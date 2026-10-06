@@ -1,0 +1,568 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+
+    background: #ffffff;
+
+    color: #102b78;
+}
+
+
+/* =========================
+   BACK BUTTON
+   ========================= */
+
+.back-button {
+    position: fixed;
+
+    top: 30px;
+    left: 35px;
+
+    width: 62px;
+    height: 62px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #dce2ed;
+    border-radius: 15px;
+
+    background: #ffffff;
+
+    color: #102b78;
+
+    text-decoration: none;
+
+    font-size: 35px;
+
+    box-shadow: 0 3px 12px rgba(20, 50, 100, 0.08);
+
+    z-index: 10;
+
+    transition: 0.2s ease;
+}
+
+.back-button:hover {
+    background: #f4f8ff;
+
+    transform: translateX(-2px);
+}
+
+
+/* =========================
+   MAIN CONTAINER
+   ========================= */
+
+.about-container {
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    padding: 70px 35px 60px;
+}
+
+
+/* =========================
+   HERO
+   ========================= */
+
+.hero-section {
+    text-align: center;
+
+    padding: 25px 0 45px;
+}
+
+.hero-section h1 {
+    margin: 0;
+
+    font-size: 48px;
+
+    font-weight: 700;
+
+    color: #102b78;
+}
+
+.hero-section p {
+    max-width: 650px;
+
+    margin: 18px auto 0;
+
+    font-size: 21px;
+
+    line-height: 1.5;
+
+    color: #6d7c9f;
+}
+
+
+/* =========================
+   ABOUT CARD
+   ========================= */
+
+.about-card {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 28px;
+
+    padding: 32px;
+
+    margin-bottom: 55px;
+
+    border: 1px solid #c8eadf;
+
+    border-radius: 20px;
+
+    background: #f5fcf9;
+
+    box-shadow: 0 5px 20px rgba(20, 80, 70, 0.06);
+}
+
+.section-icon {
+    width: 72px;
+    height: 72px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #ddf7e9;
+
+    font-size: 34px;
+}
+
+.about-card h2 {
+    margin: 0 0 12px;
+
+    font-size: 27px;
+
+    color: #102b78;
+}
+
+.about-card p {
+    margin: 7px 0;
+
+    font-size: 17px;
+
+    line-height: 1.65;
+
+    color: #66769a;
+}
+
+
+/* =========================
+   SECTION
+   ========================= */
+
+.section {
+    margin-bottom: 55px;
+}
+
+.section-title {
+    margin: 0 0 25px;
+
+    font-size: 29px;
+
+    color: #102b78;
+}
+
+
+/* =========================
+   WHY CIRCUITHUB
+   ========================= */
+
+.feature-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 18px;
+}
+
+.feature-card {
+    padding: 25px 20px;
+
+    border: 1px solid #e2e7ef;
+
+    border-radius: 17px;
+
+    background: #ffffff;
+
+    box-shadow: 0 4px 15px rgba(20, 50, 100, 0.06);
+
+    transition: 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+
+    border-color: #bde7d6;
+}
+
+.feature-icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 17px;
+
+    border-radius: 14px;
+
+    background: #e1f8eb;
+
+    color: #159447;
+
+    font-size: 25px;
+
+    font-weight: bold;
+}
+
+.feature-card h3 {
+    margin: 0 0 9px;
+
+    font-size: 19px;
+
+    color: #102b78;
+}
+
+.feature-card p {
+    margin: 0;
+
+    font-size: 14px;
+
+    line-height: 1.55;
+
+    color: #7180a3;
+}
+
+
+/* =========================
+   WHAT YOU CAN DO
+   ========================= */
+
+.action-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 18px;
+}
+
+.action-card {
+    position: relative;
+
+    padding: 25px 20px 22px;
+
+    border-radius: 17px;
+
+    background: #f8faff;
+
+    border: 1px solid #dfe5f0;
+}
+
+.action-number {
+    margin-bottom: 15px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    color: #159447;
+}
+
+.action-card h3 {
+    margin: 0 0 9px;
+
+    font-size: 18px;
+
+    color: #102b78;
+}
+
+.action-card p {
+    margin: 0;
+
+    font-size: 14px;
+
+    line-height: 1.55;
+
+    color: #7180a3;
+}
+
+
+/* =========================
+   HOW IT WORKS
+   ========================= */
+
+.process-card {
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    padding: 30px 20px;
+
+    border: 1px solid #dfe5f0;
+
+    border-radius: 20px;
+
+    background: #ffffff;
+
+    box-shadow: 0 4px 16px rgba(20, 50, 100, 0.05);
+}
+
+.process-step {
+    width: 190px;
+
+    text-align: center;
+}
+
+.step-circle {
+    width: 50px;
+    height: 50px;
+
+    margin: 0 auto 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #e1f8eb;
+
+    color: #159447;
+
+    font-size: 18px;
+
+    font-weight: bold;
+}
+
+.process-step h3 {
+    margin: 0 0 7px;
+
+    font-size: 17px;
+
+    color: #102b78;
+}
+
+.process-step p {
+    margin: 0;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    color: #7180a3;
+}
+
+.process-line {
+    width: 55px;
+
+    height: 2px;
+
+    margin-top: 24px;
+
+    background: #c9e8dc;
+}
+
+
+/* =========================
+   VISION
+   ========================= */
+
+.vision-section {
+    padding: 45px 30px;
+
+    margin-bottom: 50px;
+
+    text-align: center;
+
+    border: 1px solid #bde7d6;
+
+    border-radius: 22px;
+
+    background: #f2fbf7;
+}
+
+.vision-icon {
+    width: 60px;
+    height: 60px;
+
+    margin: 0 auto 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #d9f6e6;
+
+    color: #159447;
+
+    font-size: 29px;
+}
+
+.vision-section h2 {
+    margin: 0 0 15px;
+
+    font-size: 28px;
+
+    color: #102b78;
+}
+
+.vision-section p {
+    margin: 0;
+
+    font-size: 23px;
+
+    font-weight: 600;
+
+    color: #102b78;
+}
+
+.vision-section span {
+    display: block;
+
+    margin-top: 12px;
+
+    font-size: 15px;
+
+    color: #7180a3;
+}
+
+
+/* =========================
+   FOOTER
+   ========================= */
+
+footer {
+    padding-top: 30px;
+
+    border-top: 1px solid #e5e8ef;
+
+    text-align: center;
+}
+
+footer h3 {
+    margin: 0 0 8px;
+
+    font-size: 22px;
+
+    color: #102b78;
+}
+
+footer p {
+    margin: 0 0 8px;
+
+    font-size: 14px;
+
+    color: #7180a3;
+}
+
+footer span {
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: #159447;
+}
+
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 900px) {
+
+    .feature-grid,
+    .action-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .process-card {
+        flex-wrap: wrap;
+
+        gap: 25px;
+    }
+
+    .process-line {
+        display: none;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .back-button {
+        position: absolute;
+
+        top: 20px;
+        left: 20px;
+
+        width: 52px;
+        height: 52px;
+
+        font-size: 30px;
+    }
+
+    .about-container {
+        padding: 100px 20px 40px;
+    }
+
+    .hero-section {
+        padding-bottom: 35px;
+    }
+
+    .hero-section h1 {
+        font-size: 37px;
+    }
+
+    .hero-section p {
+        font-size: 18px;
+    }
+
+    .about-card {
+        flex-direction: column;
+
+        padding: 25px;
+    }
+
+    .feature-grid,
+    .action-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .process-card {
+        flex-direction: column;
+
+        align-items: center;
+    }
+
+    .process-step {
+        width: 100%;
+    }
+
+    .vision-section {
+        padding: 35px 20px;
+    }
+
+    .vision-section p {
+        font-size: 19px;
+    }
+}
