@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="CircuitHub - Track your component purchase requests."
+    >
+
+    <title>Requests - CircuitHub</title>
+
+    <link rel="stylesheet" href="css/requests.css">
+
+    <!-- Lucide Icons -->
+    <script
+        src="https://unpkg.com/lucide@latest"
+        defer
+    ></script>
+
+    <script
+        src="js/requests.js"
+        defer
+    ></script>
+</head>
+
+<body>
+
+    <main class="requests-page">
+
+        <!-- Back -->
+        <a href="marketplace.html" class="back-link">
+            <i data-lucide="arrow-left"></i>
+            <span>Back to Marketplace</span>
+        </a>
+
+
+        <!-- Header -->
+        <header class="page-header">
+            <div>
+                <h1>My Requests</h1>
+
+                <p>
+                    Track the status of your component purchase requests.
+                </p>
+            </div>
+        </header>
+
+
+        <!-- Controls -->
+        <section class="controls-section">
+
+            <div class="search-box">
+
+                <i data-lucide="search"></i>
+
+                <input
+                    type="search"
+                    id="requestSearch"
+                    placeholder="Search your requests..."
+                    autocomplete="off"
+                    aria-label="Search requests"
+                >
+
+            </div>
+
+
+            <select
+                id="statusFilter"
+                aria-label="Filter requests by status"
+            >
+                <option value="all">All Requests</option>
+                <option value="pending">Pending</option>
+                <option value="accepted">Accepted</option>
+                <option value="rejected">Rejected</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+
+        </section>
+
+
+        <!-- Requests -->
+        <section class="requests-section">
+
+            <div
+                id="requestsContainer"
+                class="requests-container"
+            ></div>
+
+
+            <!-- Empty State -->
+            <div
+                id="emptyState"
+                class="empty-state hidden"
+            >
+
+                <div class="empty-icon">
+                    <i data-lucide="package-search"></i>
+                </div>
+
+                <h2>No requests found</h2>
+
+                <p>
+                    Your component purchase requests will appear here.
+                </p>
+
+                <a href="buy.html" class="browse-button">
+                    Browse Components
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -242,6 +242,7 @@ function loadSavedProfile() {
         updateProfileDisplay();
 
     }
+    
 
     catch (error) {
 
