@@ -1,13 +1,41 @@
-function login() {
+async function login() {
     const collegeId = document.getElementById("collegeId").value.trim();
     const collegeEmail = document.getElementById("collegeEmail").value.trim();
+    const password = document.getElementById("password").value;
 
-    if (collegeId === "" || collegeEmail === "") {
-        alert("Please enter your College ID and College Email.");
+    if (collegeId === "" || collegeEmail === "" || password === "") {
+        alert("Please enter your College ID, College Email and Password.");
         return;
     }
 
-    alert("Login successful! Welcome to CircuitHub.");
+    try {
+        const response = await fetch("http://localhost:5000/api/auth/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: collegeEmail,
+                password: password
+            })
+        });
 
-    window.location.href = "marketplace.html";
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(data.message);
+            return;
+        }
+
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
+
+        alert("Login successful! Welcome to CircuitHub.");
+
+        window.location.href = "marketplace.html";
+
+    } catch (error) {
+        console.error("Login error:", error);
+        alert("Unable to connect to CircuitHub server.");
+    }
 }
