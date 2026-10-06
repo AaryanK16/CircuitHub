@@ -1,289 +1,379 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard</title>
-  <link rel="stylesheet" href="css/marketplace.css">
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="CircuitHub - Buy, sell and donate electronic components within your college community."
+    >
+
+    <title>CircuitHub - Home</title>
+
+    <link rel="stylesheet" href="css/marketplace.css">
+
+    <!-- Lucide Icons -->
+    <script
+        src="https://unpkg.com/lucide@latest"
+        defer>
+    </script>
+
+    <!-- Marketplace JavaScript -->
+    <script
+        src="js/marketplace.js"
+        defer>
+    </script>
 </head>
+
 
 <body>
 
-  <!-- =========================
-       SIDEBAR NAVIGATION
-  ========================= -->
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
 
-  <aside class="sidebar">
+    <aside class="sidebar">
 
-    <a href="index.html" class="nav-item">
-      <i data-lucide="home"></i>
-      <span>Home</span>
-    </a>
+        <div class="sidebar-logo">
 
-    <a href="#" class="nav-item">
-      <i data-lucide="bell"></i>
-      <span>Notifications</span>
-    </a>
+            <div class="logo-icon">
+                <i data-lucide="cpu"></i>
+            </div>
 
-    <a href="profile.html" class="nav-item">
-      <i data-lucide="user"></i>
-      <span>Profile</span>
-    </a>
-
-    <a href="help.html" class="nav-item">
-      <i data-lucide="help-circle"></i>
-      <span>Help & Support</span>
-    </a>
-
-    <a href="about.html" class="nav-item">
-      <i data-lucide="settings"></i>
-      <span>About CircuitHub</span>
-    </a>
-
-  </aside>
-
-
-  <!-- =========================
-       MAIN CONTENT
-  ========================= -->
-
-  <main class="main-content">
-
-    <!-- HEADER -->
-
-    <header class="header">
-
-      <div class="profile-section">
-
-        <img
-          src="https://www.pngmart.com/files/23/Profile-PNG-Photo.png"
-          alt="Profile"
-          class="avatar"
-        />
-
-        <div class="user-info">
-
-          <div class="greeting-wrapper">
-
-            <span class="greeting">
-             <h1> Welcome back!</h1>
-            </span>
-
-            <span class="badge-verified">
-
-             
-
-              Verified Student
-
-            </span>
-
-          </div>
-
-          <h3 class="user-name">
-            User name
-          </h3>
+            <span>CircuitHub</span>
 
         </div>
 
-      </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <a
+                href="marketplace.html"
+                class="nav-item active"
+                aria-current="page"
+            >
+                <i data-lucide="house"></i>
+                <span>Home</span>
+            </a>
 
 
-      <!-- Notification Button -->
+            <a
+                href="notifications.html"
+                class="nav-item"
+            >
+                <i data-lucide="bell"></i>
+                <span>Notifications</span>
+            </a>
 
-      <button
-        class="notification-btn"
-        aria-label="Notifications"
-      >
 
-        <i data-lucide="bell"></i>
+            <a
+                href="profile.html"
+                class="nav-item"
+            >
+                <i data-lucide="user-round"></i>
+                <span>Profile</span>
+            </a>
 
-        <span class="notification-dot"></span>
 
-      </button>
+            <a
+                href="help.html"
+                class="nav-item"
+            >
+                <i data-lucide="circle-help"></i>
+                <span>Help &amp; Support</span>
+            </a>
 
-    </header>
+
+            <a
+                href="about.html"
+                class="nav-item"
+            >
+                <i data-lucide="info"></i>
+                <span>About CircuitHub</span>
+            </a>
+
+        </nav>
+
+    </aside>
 
 
     <!-- =========================
-         SEARCH BAR
-    ========================= -->
+         MAIN CONTENT
+    ========================== -->
 
-    <div class="search-bar">
+    <main class="main-content">
 
-      <i
-        data-lucide="search"
-        style="color: var(--text-muted);"
-      ></i>
 
-      <input
-        type="text"
-        placeholder="Search components..."
-      />
+        <!-- HEADER -->
 
-      <button
-        class="filter-btn"
-        aria-label="Filter"
-      >
+        <header class="top-header">
 
-        <i data-lucide="sliders-horizontal"></i>
+            <div class="welcome-section">
 
-      </button>
+                <h1>
+                    Welcome to CircuitHub 👋
+                </h1>
 
-    </div>
+                <p>
+                    Find, sell and reuse electronic components
+                    within your college community.
+                </p>
 
+            </div>
 
-    <!-- =========================
-         ACTION CARDS
-    ========================= -->
 
-    <div class="card-list">
+            <a
+                href="profile.html"
+                class="profile-shortcut"
+                aria-label="Open profile"
+            >
 
-      <!-- BUY -->
+                <div class="profile-avatar">
+                    <i data-lucide="user-round"></i>
+                </div>
 
-      <a href="buy.html" class="action-card">
+                <div class="profile-name">
 
-        <div class="card-left">
+                    <strong>User name</strong>
 
-          <div class="icon-wrapper buy">
+                    <span>Verified Student</span>
 
-            <i data-lucide="shopping-cart"></i>
+                </div>
 
-          </div>
+            </a>
 
-          <div class="card-text buy">
+        </header>
 
-            <h2>
-              Buy Components
-            </h2>
 
-            <p>
-              Browse affordable electronic components
-            </p>
+        <!-- =========================
+             SEARCH
+        ========================== -->
 
-          </div>
+        <section
+            class="search-section"
+            aria-label="Search components"
+        >
 
-        </div>
+            <form
+                id="searchForm"
+                class="search-form"
+            >
 
-        <i
-          data-lucide="chevron-right"
-          class="chevron"
-        ></i>
+                <div class="search-box">
 
-      </a>
+                    <i data-lucide="search"></i>
 
+                    <input
+                        type="search"
+                        id="homeSearch"
+                        name="search"
+                        placeholder="Search components..."
+                        autocomplete="off"
+                        aria-label="Search components"
+                    >
 
-      <!-- SELL -->
+                </div>
 
-      <a href="sell.html" class="action-card">
 
-        <div class="card-left">
+                <button
+                    type="submit"
+                    class="search-button"
+                >
+                    Search
+                </button>
 
-          <div class="icon-wrapper sell">
+            </form>
 
-            <i data-lucide="tag"></i>
+        </section>
 
-          </div>
 
-          <div class="card-text sell">
+        <!-- =========================
+             MAIN ACTIONS
+        ========================== -->
 
-            <h2>
-              Sell Components
-            </h2>
+        <section class="section">
 
-            <p>
-              List unused components
-            </p>
+            <div class="section-heading">
 
-          </div>
+                <h2>
+                    What would you like to do?
+                </h2>
 
-        </div>
+                <p>
+                    Choose an option to get started.
+                </p>
 
-        <i
-          data-lucide="chevron-right"
-          class="chevron"
-        ></i>
+            </div>
 
-      </a>
 
+            <div class="action-grid">
 
-      <!-- DONATE -->
 
-      <a href="donate.html" class="action-card">
+                <!-- BUY -->
 
-        <div class="card-left">
+                <a
+                    href="buy.html"
+                    class="action-card"
+                >
 
-          <div class="icon-wrapper donate">
+                    <div class="action-icon blue-icon">
+                        <i data-lucide="shopping-cart"></i>
+                    </div>
 
-            <i data-lucide="heart"></i>
+                    <div class="action-content">
 
-          </div>
+                        <h3>
+                            Buy Components
+                        </h3>
 
-          <div class="card-text donate">
+                        <p>
+                            Find affordable electronic
+                            components from fellow students.
+                        </p>
 
-            <h2>
-              Donate Components
-            </h2>
+                        <span class="action-link">
+                            Browse Components
+                            <i data-lucide="arrow-right"></i>
+                        </span>
 
-            <p>
-              Donate to the Electronics Lab
-            </p>
+                    </div>
 
-          </div>
+                </a>
 
-        </div>
 
-        <i
-          data-lucide="chevron-right"
-          class="chevron"
-        ></i>
+                <!-- SELL -->
 
-      </a>
+                <a
+                    href="sell.html"
+                    class="action-card"
+                >
 
-    </div>
+                    <div class="action-icon green-icon">
+                        <i data-lucide="tag"></i>
+                    </div>
 
-  </main>
+                    <div class="action-content">
 
+                        <h3>
+                            Sell Components
+                        </h3>
 
-  <!-- =========================
-       JAVASCRIPT
-  ========================= -->
+                        <p>
+                            List unused components and
+                            connect with student buyers.
+                        </p>
 
-  <script>
+                        <span class="action-link">
+                            Sell a Component
+                            <i data-lucide="arrow-right"></i>
+                        </span>
 
-    /*
-      SIDEBAR ACTIVE STATE
+                    </div>
 
-      When the user clicks a sidebar item:
-      1. Remove "active" from all items
-      2. Add "active" to the clicked item
-    */
+                </a>
 
-    document.querySelectorAll(".nav-item").forEach(item => {
 
-      item.addEventListener("click", function(event) {
-        document
-          .querySelectorAll(".nav-item")
-          .forEach(nav => {
-            nav.classList.remove("active");
-          });
+                <!-- DONATE -->
 
-        this.classList.add("active");
+                <a
+                    href="donate.html"
+                    class="action-card"
+                >
 
-      });
+                    <div class="action-icon mint-icon">
+                        <i data-lucide="heart"></i>
+                    </div>
 
-    });
+                    <div class="action-content">
 
+                        <h3>
+                            Donate Components
+                        </h3>
 
-    /*
-      INITIALIZE LUCIDE ICONS
-    */
+                        <p>
+                            Give unused components a
+                            second life through donation.
+                        </p>
 
-    lucide.createIcons();
+                        <span class="action-link">
+                            Donate Now
+                            <i data-lucide="arrow-right"></i>
+                        </span>
 
-  </script>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             REQUESTS
+        ========================== -->
+
+        <section class="request-section">
+
+            <a
+                href="requests.html"
+                class="request-card"
+            >
+
+                <div class="request-icon">
+                    <i data-lucide="package-search"></i>
+                </div>
+
+                <div class="request-content">
+
+                    <h3>
+                        My Requests
+                    </h3>
+
+                    <p>
+                        View and track your component requests.
+                    </p>
+
+                </div>
+
+                <div class="request-arrow">
+                    <i data-lucide="arrow-right"></i>
+                </div>
+
+            </a>
+
+        </section>
+
+
+        <!-- =========================
+             SIMPLE PURPOSE MESSAGE
+        ========================== -->
+
+        <section class="purpose-section">
+
+            <div class="purpose-icon">
+                <i data-lucide="recycle"></i>
+            </div>
+
+            <div>
+
+                <h2>
+                    Keep useful components in circulation.
+                </h2>
+
+                <p>
+                    Buy what you need, sell what you don't,
+                    and donate what can help someone else.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
 
 </body>
+
 </html>

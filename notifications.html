@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notifications - CircuitHub</title>
+
+    <link rel="stylesheet" href="css/notifications.css">
+</head>
+
+<body>
+
+    <!-- Back Button -->
+    <a href="marketplace.html" class="back-button">
+        ←
+    </a>
+
+
+    <!-- Main Container -->
+    <main class="notifications-container">
+
+        <!-- Header -->
+        <div class="page-header">
+
+            <div>
+                <h1>Notifications</h1>
+
+                <p>
+                    Stay updated with your CircuitHub activity.
+                </p>
+            </div>
+
+            <button id="markAllRead">
+                Mark all as read
+            </button>
+
+        </div>
+
+
+        <!-- Notification Filters -->
+        <div class="filters">
+
+            <button class="filter-btn active" data-filter="all">
+                All
+            </button>
+
+            <button class="filter-btn" data-filter="marketplace">
+                Marketplace
+            </button>
+
+            <button class="filter-btn" data-filter="request">
+                Requests
+            </button>
+
+            <button class="filter-btn" data-filter="donation">
+                Donations
+            </button>
+
+            <button class="filter-btn" data-filter="system">
+                System
+            </button>
+
+        </div>
+
+
+        <!-- Notifications -->
+        <section id="notificationList">
+
+            <!-- Notifications will be added by JavaScript -->
+
+        </section>
+
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state">
+
+            <div class="empty-icon">
+                🔔
+            </div>
+
+            <h2>No notifications</h2>
+
+            <p>
+                You're all caught up!
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <script src="js/notifications.js"></script>
+
+</body>
+
+</html>
