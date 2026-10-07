@@ -62,7 +62,8 @@ router.post("/login", async (req, res) => {
                 collegeId: user.collegeId,
                 branch: user.branch,
                 year: user.year,
-                isVerified: user.isVerified
+                isVerified: user.isVerified,
+                role: user.role
             }
         });
 

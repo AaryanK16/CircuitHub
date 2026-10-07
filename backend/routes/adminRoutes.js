@@ -1,9 +1,10 @@
 const express = require("express");
 const User = require("../models/User");
-const authMiddleware = require("../middleware/authmiddleware");
+const authMiddleware = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
+// Get all users waiting for verification
 router.get("/pending-users", authMiddleware, async (req, res) => {
     try {
         const admin = await User.findById(req.userId);
@@ -16,9 +17,7 @@ router.get("/pending-users", authMiddleware, async (req, res) => {
 
         const users = await User.find(
             { isVerified: false },
-            {
-                password: 0
-            }
+            { password: 0 }
         );
 
         res.json({
@@ -34,6 +33,8 @@ router.get("/pending-users", authMiddleware, async (req, res) => {
     }
 });
 
+
+// Verify a specific user
 router.patch("/verify-user/:userId", authMiddleware, async (req, res) => {
     try {
         const admin = await User.findById(req.userId);
@@ -68,4 +69,6 @@ router.patch("/verify-user/:userId", authMiddleware, async (req, res) => {
         });
     }
 });
-module.exports = authMiddleware;
+
+
+module.exports = router;

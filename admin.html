@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CircuitHub Admin Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #1f2937;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #1f2937;
+        }
+
+        #status {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .user-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-info h3 {
+            margin: 0 0 8px;
+        }
+
+        .user-info p {
+            margin: 4px 0;
+            color: #555;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        @media (max-width: 700px) {
+            .user-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>CircuitHub Admin Dashboard</h1>
+</header>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Pending Student Registrations</h2>
+
+        <div id="status">
+            Loading pending users...
+        </div>
+
+        <div id="usersContainer"></div>
+
+    </div>
+
+</div>
+
+<script>
+const user = JSON.parse(localStorage.getItem("user"));
+
+if (!user || user.role !== "admin") {
+    alert("Admin access required.");
+    window.location.href = "login.html";
+}
+async function loadPendingUsers() {
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        document.getElementById("status").innerText =
+            "Admin login required.";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:5000/api/admin/pending-users",
+            {
+                headers: {
+                    Authorization: "Bearer " + token
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            document.getElementById("status").innerText =
+                data.message || "Unable to load users.";
+            return;
+        }
+
+        const container =
+            document.getElementById("usersContainer");
+
+        container.innerHTML = "";
+
+        if (data.users.length === 0) {
+
+            document.getElementById("status").innerText =
+                "No pending registrations.";
+
+            return;
+        }
+
+        document.getElementById("status").innerText =
+            data.users.length + " pending registration(s).";
+
+        data.users.forEach(user => {
+
+            const userCard = document.createElement("div");
+
+            userCard.className = "user-card";
+
+            userCard.innerHTML = `
+                <div class="user-info">
+
+                    <h3>${user.fullName}</h3>
+
+                    <p><strong>College ID:</strong> ${user.collegeId}</p>
+
+                    <p><strong>Email:</strong> ${user.email}</p>
+
+                    <p><strong>Phone:</strong> ${user.phone}</p>
+
+                    <p><strong>Branch:</strong> ${user.branch}</p>
+
+                    <p><strong>Year:</strong> ${user.year}</p>
+
+                </div>
+
+                <button onclick="verifyUser('${user._id}', this)">
+                    Verify Student
+                </button>
+            `;
+
+            container.appendChild(userCard);
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        document.getElementById("status").innerText =
+            "Unable to connect to CircuitHub server.";
+    }
+}
+
+
+async function verifyUser(userId, button) {
+
+    button.disabled = true;
+    button.innerText = "Verifying...";
+
+    try {
+
+        const token = localStorage.getItem("token");
+
+        const response = await fetch(
+            "http://localhost:5000/api/admin/verify-user/" + userId,
+            {
+                method: "PATCH",
+
+                headers: {
+                    Authorization: "Bearer " + token
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            alert(data.message || "Verification failed.");
+
+            button.disabled = false;
+            button.innerText = "Verify Student";
+
+            return;
+        }
+
+        alert("Student verified successfully!");
+
+        loadPendingUsers();
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Unable to connect to CircuitHub server.");
+
+        button.disabled = false;
+        button.innerText = "Verify Student";
+    }
+}
+
+
+loadPendingUsers();
+
+</script>
+
+</body>
+</html>
