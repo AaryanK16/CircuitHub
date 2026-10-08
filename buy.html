@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Buy Components - CircuitHub</title>
+
+    <link rel="stylesheet" href="css/buy.css">
+</head>
+
+<body>
+    <a href="marketplace.html" class="back-link">
+    ← Back to Marketplace
+    </a>
+    <div class="buy-header">
+        <h1>Buy Components</h1>
+        <p>Browse affordable electronic components from fellow students.</p>
+    </div>
+
+    <div class="search-section">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search components..."
+        >
+
+        <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="Microcontroller">Microcontroller</option>
+            <option value="Sensors">Sensors</option>
+            <option value="Arduino">Arduino</option>
+            <option value="Raspberry Pi">Raspberry Pi</option>
+            <option value="Components">Components</option>
+            <option value="Other">Other</option>
+        </select>
+
+    </div>
+
+    <div id="productContainer">
+        <!-- Product listings will appear here -->
+    </div>
+
+    <script src="js/buy.js"></script>
+
+</body>
+</html>

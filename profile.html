@@ -1,0 +1,389 @@
+<<<<<<< HEAD
+=======
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Profile - CircuitHub</title>
+
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+
+<body>
+
+    <div class="profile-page">
+
+        <!-- Header -->
+        <header class="profile-header">
+
+            <a href="marketplace.html" class="back-button">
+                ←
+            </a>
+
+            <div class="header-text">
+                <h1>Edit Profile</h1>
+
+                <p>
+                    Update your details to keep your<br>
+                    profile up to date.
+                </p>
+            </div>
+
+        </header>
+
+
+        <!-- Profile Summary -->
+        <section class="profile-summary">
+
+            <div class="profile-picture-container">
+
+                <img
+                    id="profileImage"
+                    src="images/default-component.jpg"
+                    alt="Profile Photo"
+                    class="profile-picture"
+                >
+
+                <label
+                    for="profileImageInput"
+                    class="camera-button"
+                    title="Change profile photo"
+                >
+                    📷
+                </label>
+
+                <input
+                    type="file"
+                    id="profileImageInput"
+                    accept="image/*"
+                    hidden
+                >
+
+            </div>
+
+
+            <div class="profile-main-info">
+
+                <div class="name-row">
+
+                    <h2 id="profileName">
+                        Ojasvi Thakare
+                    </h2>
+
+                    <button
+                        type="button"
+                        class="name-edit"
+                        onclick="editField('fullName')"
+                    >
+                        ✎
+                    </button>
+
+                </div>
+
+
+                <!-- Admin controlled status -->
+                <div
+                    id="accountStatus"
+                    class="verified-badge"
+                >
+                    <span>✓</span>
+                    Verified Student
+                </div>
+
+
+                <div class="student-basic-info">
+
+                    <span id="studentYear">
+                        2nd Year
+                    </span>
+
+                    <span class="separator">|</span>
+
+                    <span id="studentBranch">
+                        Computer Engineering
+                    </span>
+
+                </div>
+
+
+                <p class="college-text">
+                    JSPM College, Hadapsar
+                </p>
+
+
+                <div class="student-id">
+
+                    <span>Student ID</span>
+
+                    <strong id="studentId">
+                        JC/2024/CS/118
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Personal Information -->
+        <section class="information-section">
+
+            <h2 class="section-title">
+                Personal Information
+            </h2>
+
+
+            <!-- Full Name -->
+            <div class="information-card">
+
+                <div class="info-icon">
+                    👤
+                </div>
+
+                <div class="info-content">
+
+                    <span class="info-label">
+                        Full Name
+                    </span>
+
+                    <span
+                        id="fullNameValue"
+                        class="info-value"
+                    >
+                        Ojasvi Thakare
+                    </span>
+
+                </div>
+
+                <button
+                    class="edit-button"
+                    onclick="editField('fullName')"
+                >
+                    ✎
+                </button>
+
+            </div>
+
+
+            <!-- Email -->
+            <div class="information-card">
+
+                <div class="info-icon">
+                    ✉
+                </div>
+
+                <div class="info-content">
+
+                    <span class="info-label">
+                        Email Address
+                    </span>
+
+                    <span
+                        id="emailValue"
+                        class="info-value"
+                    >
+                        ojasvi.thakare@jspm.edu.in
+                    </span>
+
+                </div>
+
+                <button
+                    class="edit-button"
+                    onclick="editField('email')"
+                >
+                    ✎
+                </button>
+
+            </div>
+
+
+            <!-- Phone -->
+            <div class="information-card">
+
+                <div class="info-icon">
+                    ☎
+                </div>
+
+                <div class="info-content">
+
+                    <span class="info-label">
+                        Phone Number
+                    </span>
+
+                    <span
+                        id="phoneValue"
+                        class="info-value"
+                    >
+                        +91 98765 43210
+                    </span>
+
+                </div>
+
+                <button
+                    class="edit-button"
+                    onclick="editField('phone')"
+                >
+                    ✎
+                </button>
+
+            </div>
+
+
+            <!-- Date of Birth -->
+            <div class="information-card">
+
+                <div class="info-icon">
+                    📅
+                </div>
+
+                <div class="info-content">
+
+                    <span class="info-label">
+                        Date of Birth
+                    </span>
+
+                    <span
+                        id="dobValue"
+                        class="info-value"
+                    >
+                        —
+                    </span>
+
+                </div>
+
+                <button
+                    class="edit-button"
+                    onclick="editField('dob')"
+                >
+                    ✎
+                </button>
+
+            </div>
+
+
+            <!-- Branch -->
+            <div class="information-card">
+
+                <div class="info-icon">
+                    🏫
+                </div>
+
+                <div class="info-content">
+
+                    <span class="info-label">
+                        Branch
+                    </span>
+
+                    <span
+                        id="branchValue"
+                        class="info-value"
+                    >
+                        Computer Engineering
+                    </span>
+
+                </div>
+
+                <button
+                    class="edit-button"
+                    onclick="editField('branch')"
+                >
+                    ✎
+                </button>
+
+            </div>
+
+
+            <!-- Student ID -->
+            <div class="information-card">
+
+                <div class="info-icon">
+                    ▣
+                </div>
+
+                <div class="info-content">
+
+                    <span class="info-label">
+                        Student ID
+                    </span>
+
+                    <span
+                        id="studentIdValue"
+                        class="info-value"
+                    >
+                        JC/2024/CS/118
+                    </span>
+
+                </div>
+
+                <button
+                    class="edit-button"
+                    onclick="editField('studentId')"
+                >
+                    ✎
+                </button>
+
+            </div>
+
+
+            <!-- Account Status -->
+            <div class="information-card status-card">
+
+                <div class="info-icon">
+                    🛡
+                </div>
+
+                <div class="info-content">
+
+                    <span class="info-label">
+                        Account Status
+                    </span>
+
+                    <span
+                        id="statusValue"
+                        class="info-value verified-text"
+                    >
+                        Verified Student
+                    </span>
+
+                </div>
+
+                <!-- NO EDIT BUTTON -->
+                <div class="admin-status-label">
+                    Admin
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Save Changes -->
+        <button
+            type="button"
+            class="save-button"
+            onclick="saveChanges()"
+        >
+
+            <span>
+                Save Changes
+            </span>
+
+            <span class="save-arrow">
+                →
+            </span>
+
+        </button>
+
+    </div>
+
+
+    <script src="js/profile.js"></script>
+
+</body>
+
+</html>
+>>>>>>> d88a87ca3f65a548edffb2d3bf711b8eabfa0ca7

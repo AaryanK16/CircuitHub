@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donate Components - CircuitHub</title>
+
+    <link rel="stylesheet" href="css/donate.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="page-header">
+
+        <a href="marketplace.html" class="back-button">
+            <span>←</span>
+        </a>
+
+        <div class="header-text">
+            <h1>Donate Components</h1>
+            <p>
+                Help your college community by giving<br>
+                unused electronic components a second life.
+            </p>
+        </div>
+
+        <div class="cart-icon">
+            🛒
+            <span class="cart-count">2</span>
+        </div>
+
+    </header>
+
+
+    <main class="donate-container">
+
+        <!-- Donate To -->
+        <section class="section">
+
+            <h2>Donate To</h2>
+
+            <div class="destination-container">
+
+                <!-- College Lab -->
+                <div class="destination-card selected"
+                     onclick="selectDestination(this, 'lab')">
+
+                    <div class="destination-icon lab-icon">
+                        🏫
+                    </div>
+
+                    <div class="radio selected-radio">
+                        ✓
+                    </div>
+
+                    <h3>JSPM Electronics Lab</h3>
+
+                    <p>
+                        Donate directly to the college
+                        laboratory for student projects.
+                    </p>
+
+                </div>
+
+
+                <!-- CircuitHub Admin -->
+                <div class="destination-card"
+                     onclick="selectDestination(this, 'admin')">
+
+                    <div class="destination-icon admin-icon">
+                        👤
+                    </div>
+
+                    <div class="radio">
+                    </div>
+
+                    <h3>CircuitHub Admin</h3>
+
+                    <p>
+                        Admin collects, verifies, and
+                        redistributes donated components
+                        to students in need.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Upload Component -->
+        <section class="section">
+
+            <h2>Upload Component</h2>
+
+            <label class="upload-box" for="componentImages">
+
+                <div class="camera-icon">
+                    📷
+                </div>
+
+                <strong>Upload Component Photos</strong>
+
+                <span>Upload up to 5 images</span>
+
+                <input
+                    type="file"
+                    id="componentImages"
+                    accept="image/*"
+                    multiple
+                    hidden
+                >
+
+            </label>
+
+            <!-- Image Preview -->
+            <div id="imagePreview" class="image-preview"></div>
+
+        </section>
+
+
+        <!-- Component Details -->
+        <section class="section">
+
+            <h2>Component Details</h2>
+
+            <!-- Component Name -->
+            <div class="input-box">
+
+                <span class="input-icon">▣</span>
+
+                <input
+                    type="text"
+                    id="componentName"
+                    placeholder="Component Name"
+                >
+
+            </div>
+
+
+            <!-- Category -->
+            <div class="input-box select-box">
+
+                <span class="input-icon">▦</span>
+
+                <select id="category">
+
+                    <option value="" selected disabled>
+                        Category
+                    </option>
+
+                    <option value="Microcontroller">
+                        Microcontroller
+                    </option>
+
+                    <option value="Sensors">
+                        Sensors
+                    </option>
+
+                    <option value="Arduino">
+                        Arduino
+                    </option>
+
+                    <option value="Raspberry Pi">
+                        Raspberry Pi
+                    </option>
+
+                    <option value="Components">
+                        Components
+                    </option>
+
+                    <option value="Modules">
+                        Modules
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+                <span class="dropdown-arrow">⌄</span>
+
+            </div>
+
+
+            <!-- Condition -->
+            <div class="input-box select-box">
+
+                <span class="input-icon">♢</span>
+
+                <select id="condition">
+
+                    <option value="" selected disabled>
+                        Condition
+                    </option>
+
+                    <option value="New">
+                        New
+                    </option>
+
+                    <option value="Like New">
+                        Like New
+                    </option>
+
+                    <option value="Good">
+                        Good
+                    </option>
+
+                    <option value="Used">
+                        Used
+                    </option>
+
+                </select>
+
+                <span class="dropdown-arrow">⌄</span>
+
+            </div>
+
+
+            <!-- Quantity -->
+            <div class="input-box">
+
+                <span class="input-icon">◇</span>
+
+                <input
+                    type="number"
+                    id="quantity"
+                    placeholder="Quantity"
+                    min="1"
+                >
+
+                <span class="unit-text">pcs</span>
+
+            </div>
+
+
+            <!-- Description -->
+            <div class="description-box">
+
+                <span class="input-icon">▤</span>
+
+                <textarea
+                    id="description"
+                    maxlength="200"
+                    placeholder="Short Description"
+                ></textarea>
+
+                <span id="characterCount" class="character-count">
+                    0/200
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- Donation Only -->
+        <section class="donation-only">
+
+            <div class="gift-icon">
+                🎁
+            </div>
+
+            <div>
+
+                <h3>Donation Only</h3>
+
+                <p>
+                    Price: <strong>₹0</strong>
+                    <span>(Automatically set and cannot be edited.)</span>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Pickup Details -->
+        <section class="section">
+
+            <h2>Pickup Details</h2>
+
+
+            <!-- Pickup Location -->
+            <div class="input-box">
+
+                <span class="input-icon location-icon">
+                    ♧
+                </span>
+
+                <input
+                    type="text"
+                    id="pickupLocation"
+                    placeholder="Pickup Location"
+                >
+
+                <button
+                    type="button"
+                    class="location-button"
+                    onclick="useCurrentLocation()"
+                    title="Use current location"
+                >
+                    ◎
+                </button>
+
+            </div>
+
+
+            <!-- Pickup Date -->
+            <div class="input-box">
+
+                <span class="input-icon">
+                    ▣
+                </span>
+
+                <input
+                    type="date"
+                    id="pickupDate"
+                    placeholder="Preferred Pickup Date"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- Your Donation Helps -->
+        <section class="help-card">
+
+            <div class="help-title">
+
+                <div class="help-icon">
+                    🌱
+                </div>
+
+                <h3>Your Donation Helps</h3>
+
+            </div>
+
+
+            <div class="help-items">
+
+                <div class="help-item">
+
+                    <span>👥</span>
+
+                    <p>
+                        Supports junior<br>
+                        students
+                    </p>
+
+                </div>
+
+
+                <div class="help-item">
+
+                    <span>♻</span>
+
+                    <p>
+                        Reduces<br>
+                        electronic waste
+                    </p>
+
+                </div>
+
+
+                <div class="help-item">
+
+                    <span>🛠</span>
+
+                    <p>
+                        Strengthens<br>
+                        the Electronics Lab
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Donate Button -->
+        <button
+            type="button"
+            class="donate-button"
+            onclick="submitDonation()"
+        >
+
+            <span>Donate Now</span>
+
+            <span class="arrow">→</span>
+
+        </button>
+
+    </main>
+
+
+    <script src="js/donate.js"></script>
+
+</body>
+
+</html>
