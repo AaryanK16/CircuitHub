@@ -1,262 +1,85 @@
-/* =========================
-   CIRCUITHUB PROFILE
-========================= */
+async function loadProfile() {
+    const token = localStorage.getItem("token");
 
-
-/* =========================
-   PROFILE DATA
-========================= */
-
-let profileData = {
-
-    fullName: "Ojasvi Thakare",
-
-    email: "ojasvi.thakare@jspm.edu.in",
-
-    phone: "+91 98765 43210",
-
-    dob: "",
-
-    branch: "Computer Engineering",
-
-    studentId: "JC/2024/CS/118"
-
-};
-
-
-/*
-   Account status is intentionally NOT
-   included in editable profile data.
-
-   It will later be controlled by the
-   CircuitHub administrator.
-*/
-
-
-/* =========================
-   EDIT FIELD
-========================= */
-
-function editField(field) {
-
-    let currentValue = profileData[field];
-
-
-    let label;
-
-
-    switch (field) {
-
-        case "fullName":
-            label = "Enter your full name:";
-            break;
-
-        case "email":
-            label = "Enter your college email:";
-            break;
-
-        case "phone":
-            label = "Enter your phone number:";
-            break;
-
-        case "dob":
-            label = "Enter your date of birth (DD/MM/YYYY):";
-            break;
-
-        case "branch":
-            label = "Enter your branch:";
-            break;
-
-        case "studentId":
-            label = "Enter your student ID:";
-            break;
-
-        default:
-            return;
-    }
-
-
-    const newValue =
-        prompt(label, currentValue);
-
-
-    if (newValue === null) {
+    if (!token) {
+        alert("Please login to view your profile.");
+        window.location.href = "login.html";
         return;
     }
 
+    try {
+        const response = await fetch(`${API_URL}/api/profile`, {
+            method: "GET",
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        });
 
-    const trimmedValue =
-        newValue.trim();
+        const data = await response.json();
 
-
-    if (trimmedValue === "") {
-
-        alert("This field cannot be empty.");
-
-        return;
-    }
-
-
-    profileData[field] =
-        trimmedValue;
-
-
-    updateProfileDisplay();
-}
-
-
-/* =========================
-   UPDATE DISPLAY
-========================= */
-
-function updateProfileDisplay() {
-
-    document.getElementById("profileName")
-        .textContent = profileData.fullName;
-
-
-    document.getElementById("fullNameValue")
-        .textContent = profileData.fullName;
-
-
-    document.getElementById("emailValue")
-        .textContent = profileData.email;
-
-
-    document.getElementById("phoneValue")
-        .textContent = profileData.phone;
-
-
-    document.getElementById("dobValue")
-        .textContent =
-        profileData.dob || "—";
-
-
-    document.getElementById("branchValue")
-        .textContent = profileData.branch;
-
-
-    document.getElementById("studentIdValue")
-        .textContent = profileData.studentId;
-
-
-    document.getElementById("studentId")
-        .textContent = profileData.studentId;
-
-
-    document.getElementById("studentBranch")
-        .textContent = profileData.branch;
-}
-
-
-/* =========================
-   PROFILE PHOTO
-========================= */
-
-const profileImageInput =
-    document.getElementById("profileImageInput");
-
-
-profileImageInput.addEventListener(
-    "change",
-    function () {
-
-        const file = this.files[0];
-
-
-        if (!file) {
+        if (!response.ok) {
+            alert(data.message || "Unable to load profile.");
             return;
         }
 
+        const user = data.user;
 
-        const reader =
-            new FileReader();
+        // Basic profile information
+        document.getElementById("profileName").textContent =
+            user.fullName;
 
+        document.getElementById("fullNameValue").textContent =
+            user.fullName;
 
-        reader.onload =
-            function (event) {
+        document.getElementById("emailValue").textContent =
+            user.email;
 
-                document.getElementById(
-                    "profileImage"
-                ).src =
-                    event.target.result;
+        document.getElementById("phoneValue").textContent =
+            user.phone;
 
-            };
+        document.getElementById("branchValue").textContent =
+            user.branch;
 
+        document.getElementById("studentBranch").textContent =
+            user.branch;
 
-        reader.readAsDataURL(file);
+        document.getElementById("studentYear").textContent =
+            user.year;
 
-    }
-);
+        document.getElementById("studentId").textContent =
+            user.collegeId;
 
-
-/* =========================
-   SAVE CHANGES
-========================= */
-
-function saveChanges() {
-
-    /*
-       Save editable information
-       locally for now.
-
-       Later this can be replaced
-       with a real backend/database.
-    */
-
-    localStorage.setItem(
-        "circuitHubProfile",
-        JSON.stringify(profileData)
-    );
+        document.getElementById("studentIdValue").textContent =
+            user.collegeId;
 
 
-    alert(
-        "Profile changes saved successfully!"
-    );
-}
+        // Account verification status
+        const statusText = user.isVerified
+            ? "Verified Student"
+            : "Pending Verification";
 
+        const accountStatus = document.getElementById("accountStatus");
+        const statusValue = document.getElementById("statusValue");
 
-/* =========================
-   LOAD SAVED PROFILE
-========================= */
+        accountStatus.textContent =
+            user.isVerified ? "✓ " + statusText : "! " + statusText;
 
-function loadSavedProfile() {
+        statusValue.textContent = statusText;
 
-    const savedProfile =
-        localStorage.getItem(
-            "circuitHubProfile"
+        if (!user.isVerified) {
+            statusValue.classList.remove("verified-text");
+        } else {
+            statusValue.classList.add("verified-text");
+        }
+
+    } catch (error) {
+        console.error("Profile error:", error);
+
+        alert(
+            "Unable to connect to CircuitHub server. Please make sure the backend is running."
         );
-
-
-    if (!savedProfile) {
-        return;
-    }
-
-
-    try {
-
-        profileData =
-            JSON.parse(savedProfile);
-
-
-        updateProfileDisplay();
-
-    }
-    
-
-    catch (error) {
-
-        console.log(
-            "Unable to load saved profile."
-        );
-
     }
 }
 
 
-/* =========================
-   INITIALIZE
-========================= */
-
-loadSavedProfile();
-updateProfileDisplay();
+document.addEventListener("DOMContentLoaded", loadProfile);

@@ -121,8 +121,6 @@ body {
     width: 190px;
     height: 190px;
 
-    position: relative;
-
     flex-shrink: 0;
 }
 
@@ -140,42 +138,6 @@ body {
     outline: 2px solid #cce5df;
 
     background: #e9f5f1;
-}
-
-
-.camera-button {
-    position: absolute;
-
-    right: -4px;
-    bottom: 5px;
-
-    width: 52px;
-    height: 52px;
-
-    border-radius: 50%;
-
-    background: #0ba86e;
-
-    color: white;
-
-    border: 4px solid #f8fcfb;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    font-size: 23px;
-
-    cursor: pointer;
-
-    transition: 0.2s;
-}
-
-
-.camera-button:hover {
-    background: #088f5d;
 }
 
 
@@ -199,19 +161,6 @@ body {
     color: #092f78;
 
     font-weight: 700;
-}
-
-
-.name-edit {
-    border: none;
-
-    background: transparent;
-
-    color: #10a473;
-
-    font-size: 26px;
-
-    cursor: pointer;
 }
 
 
@@ -412,30 +361,8 @@ body {
 }
 
 
-.edit-button {
-    border: none;
-
-    background: transparent;
-
-    color: #0ca474;
-
-    font-size: 27px;
-
-    cursor: pointer;
-
-    padding: 8px;
-
-    transition: 0.2s;
-}
-
-
-.edit-button:hover {
-    transform: scale(1.12);
-}
-
-
 /* =========================
-   ADMIN STATUS
+   ACCOUNT STATUS
 ========================= */
 
 .status-card {
@@ -445,6 +372,7 @@ body {
 
 .verified-text {
     color: #159c6d;
+
     font-weight: 500;
 }
 
@@ -461,87 +389,6 @@ body {
     padding: 4px 9px;
 
     background: #f7f9fb;
-}
-
-
-/* =========================
-   SAVE BUTTON
-========================= */
-
-.save-button {
-    width: 100%;
-
-    height: 62px;
-
-    border: none;
-
-    border-radius: 31px;
-
-    background: #10a86b;
-
-    color: white;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    gap: 20px;
-
-    margin-top: 18px;
-
-    font-size: 21px;
-
-    font-weight: 600;
-
-    cursor: pointer;
-
-    box-shadow: 0 5px 13px rgba(16, 168, 107, 0.18);
-
-    transition: 0.2s;
-}
-
-
-.save-button:hover {
-    background: #0c945d;
-
-    transform: translateY(-1px);
-}
-
-
-.save-button:active {
-    transform: translateY(0);
-}
-
-
-.save-arrow {
-    font-size: 31px;
-
-    font-weight: 300;
-}
-
-
-/* =========================
-   EDIT MODE INPUT
-========================= */
-
-.edit-input {
-    width: 100%;
-
-    border: 1px solid #1da577;
-
-    border-radius: 7px;
-
-    padding: 6px 8px;
-
-    outline: none;
-
-    color: #153b7d;
-
-    font-size: 16px;
-
-    font-family: inherit;
 }
 
 
@@ -597,14 +444,6 @@ body {
     }
 
 
-    .camera-button {
-        width: 42px;
-        height: 42px;
-
-        font-size: 18px;
-    }
-
-
     .name-row h2 {
         font-size: 25px;
     }
@@ -657,18 +496,6 @@ body {
     .info-value {
         font-size: 15px;
     }
-
-
-    .edit-button {
-        font-size: 23px;
-    }
-
-
-    .save-button {
-        height: 56px;
-
-        font-size: 18px;
-    }
 }
 
 
@@ -676,22 +503,6 @@ body {
 
     .profile-summary {
         align-items: flex-start;
-    }
-
-
-    .profile-picture-container {
-        width: 105px;
-        height: 105px;
-    }
-
-
-    .camera-button {
-        width: 36px;
-        height: 36px;
-
-        font-size: 15px;
-
-        border-width: 3px;
     }
 
 

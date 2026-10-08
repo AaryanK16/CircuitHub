@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Edit Profile - CircuitHub</title>
+    <title>My Profile - CircuitHub</title>
 
     <link rel="stylesheet" href="css/profile.css">
 </head>
@@ -23,11 +22,11 @@
             </a>
 
             <div class="header-text">
-                <h1>Edit Profile</h1>
+                <h1>My Profile</h1>
 
                 <p>
-                    Update your details to keep your<br>
-                    profile up to date.
+                    View your verified CircuitHub<br>
+                    account information.
                 </p>
             </div>
 
@@ -46,21 +45,6 @@
                     class="profile-picture"
                 >
 
-                <label
-                    for="profileImageInput"
-                    class="camera-button"
-                    title="Change profile photo"
-                >
-                    📷
-                </label>
-
-                <input
-                    type="file"
-                    id="profileImageInput"
-                    accept="image/*"
-                    hidden
-                >
-
             </div>
 
 
@@ -69,16 +53,8 @@
                 <div class="name-row">
 
                     <h2 id="profileName">
-                        Ojasvi Thakare
+                        Loading...
                     </h2>
-
-                    <button
-                        type="button"
-                        class="name-edit"
-                        onclick="editField('fullName')"
-                    >
-                        ✎
-                    </button>
 
                 </div>
 
@@ -89,20 +65,20 @@
                     class="verified-badge"
                 >
                     <span>✓</span>
-                    Verified Student
+                    Loading...
                 </div>
 
 
                 <div class="student-basic-info">
 
                     <span id="studentYear">
-                        2nd Year
+                        —
                     </span>
 
                     <span class="separator">|</span>
 
                     <span id="studentBranch">
-                        Computer Engineering
+                        —
                     </span>
 
                 </div>
@@ -118,7 +94,7 @@
                     <span>Student ID</span>
 
                     <strong id="studentId">
-                        JC/2024/CS/118
+                        —
                     </strong>
 
                 </div>
@@ -153,17 +129,10 @@
                         id="fullNameValue"
                         class="info-value"
                     >
-                        Ojasvi Thakare
+                        Loading...
                     </span>
 
                 </div>
-
-                <button
-                    class="edit-button"
-                    onclick="editField('fullName')"
-                >
-                    ✎
-                </button>
 
             </div>
 
@@ -185,17 +154,10 @@
                         id="emailValue"
                         class="info-value"
                     >
-                        ojasvi.thakare@jspm.edu.in
+                        Loading...
                     </span>
 
                 </div>
-
-                <button
-                    class="edit-button"
-                    onclick="editField('email')"
-                >
-                    ✎
-                </button>
 
             </div>
 
@@ -217,49 +179,10 @@
                         id="phoneValue"
                         class="info-value"
                     >
-                        +91 98765 43210
+                        Loading...
                     </span>
 
                 </div>
-
-                <button
-                    class="edit-button"
-                    onclick="editField('phone')"
-                >
-                    ✎
-                </button>
-
-            </div>
-
-
-            <!-- Date of Birth -->
-            <div class="information-card">
-
-                <div class="info-icon">
-                    📅
-                </div>
-
-                <div class="info-content">
-
-                    <span class="info-label">
-                        Date of Birth
-                    </span>
-
-                    <span
-                        id="dobValue"
-                        class="info-value"
-                    >
-                        —
-                    </span>
-
-                </div>
-
-                <button
-                    class="edit-button"
-                    onclick="editField('dob')"
-                >
-                    ✎
-                </button>
 
             </div>
 
@@ -281,17 +204,10 @@
                         id="branchValue"
                         class="info-value"
                     >
-                        Computer Engineering
+                        Loading...
                     </span>
 
                 </div>
-
-                <button
-                    class="edit-button"
-                    onclick="editField('branch')"
-                >
-                    ✎
-                </button>
 
             </div>
 
@@ -309,21 +225,11 @@
                         Student ID
                     </span>
 
-                    <span
-                        id="studentIdValue"
-                        class="info-value"
-                    >
-                        JC/2024/CS/118
-                    </span>
+                    <strong id="studentIdValue">
+                        Loading...
+                    </strong>
 
                 </div>
-
-                <button
-                    class="edit-button"
-                    onclick="editField('studentId')"
-                >
-                    ✎
-                </button>
 
             </div>
 
@@ -345,12 +251,11 @@
                         id="statusValue"
                         class="info-value verified-text"
                     >
-                        Verified Student
+                        Loading...
                     </span>
 
                 </div>
 
-                <!-- NO EDIT BUTTON -->
                 <div class="admin-status-label">
                     Admin
                 </div>
@@ -359,27 +264,13 @@
 
         </section>
 
-
-        <!-- Save Changes -->
-        <button
-            type="button"
-            class="save-button"
-            onclick="saveChanges()"
-        >
-
-            <span>
-                Save Changes
-            </span>
-
-            <span class="save-arrow">
-                →
-            </span>
-
-        </button>
-
     </div>
 
 
+    <!-- API Configuration -->
+    <script src="js/config.js"></script>
+
+    <!-- Profile Logic -->
     <script src="js/profile.js"></script>
 
 </body>

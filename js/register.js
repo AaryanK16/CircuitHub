@@ -232,7 +232,7 @@ registerForm.addEventListener("submit", async function (event) {
         // -------------------------------------
 
         const response = await fetch(
-            "http://localhost:5000/api/users/register",
+            `${API_URL}/api/users/register`,
             {
                 method: "POST",
 
