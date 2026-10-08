@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | CircuitHub</title>
+
+    <link rel="stylesheet" href="css/register.css">
+</head>
+
+<body>
+
+    <div class="register-page">
+
+        <div class="register-container">
+
+
+            <!-- =========================================
+                 CIRCUITHUB BRANDING
+                 ========================================= -->
+
+            <div class="register-logo-box">
+
+                <div class="register-logo">
+                    <i>⚡</i>
+                </div>
+
+                <h1>
+                    Circuit<span>Hub</span>
+                </h1>
+
+                <p>
+                    College Electronics Marketplace
+                </p>
+
+            </div>
+
+
+            <!-- =========================================
+                 REGISTRATION CARD
+                 ========================================= -->
+
+            <div class="register-card">
+
+                <div class="form-header">
+
+                    <h2>
+                        Create your account
+                    </h2>
+
+                    <p>
+                        Register with your college details to get started.
+                    </p>
+
+                </div>
+
+
+                <form id="registerForm">
+
+
+                    <!-- Full Name -->
+
+                    <div class="form-group">
+
+                        <label for="fullName">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- College ID + Email -->
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="collegeId">
+                                College ID
+                            </label>
+
+                            <input
+                                type="text"
+                                id="collegeId"
+                                placeholder="e.g. JSCOE2026"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="collegeEmail">
+                                College Email
+                            </label>
+
+                            <input
+                                type="email"
+                                id="collegeEmail"
+                                placeholder="Enter your college email"
+                                autocomplete="email"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Phone -->
+
+                    <div class="form-group">
+
+                        <label for="phone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="Enter 10-digit mobile number"
+                            maxlength="10"
+                            inputmode="numeric"
+                            autocomplete="tel"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Branch + Year -->
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="branch">
+                                Branch
+                            </label>
+
+                            <select id="branch" required>
+
+                                <option value="">
+                                    Select branch
+                                </option>
+
+                                <option value="Computer Engineering">
+                                    Computer Engineering
+                                </option>
+
+                                <option value="Information Technology">
+                                    Information Technology
+                                </option>
+
+                                <option value="Electronics Engineering">
+                                    Electronics Engineering
+                                </option>
+
+                                <option value="Electrical Engineering">
+                                    Electrical Engineering
+                                </option>
+
+                                <option value="Mechanical Engineering">
+                                    Mechanical Engineering
+                                </option>
+
+                                <option value="Civil Engineering">
+                                    Civil Engineering
+                                </option>
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="year">
+                                Year
+                            </label>
+
+                            <select id="year" required>
+
+                                <option value="">
+                                    Select year
+                                </option>
+
+                                <option value="1st Year">
+                                    1st Year
+                                </option>
+
+                                <option value="2nd Year">
+                                    2nd Year
+                                </option>
+
+                                <option value="3rd Year">
+                                    3rd Year
+                                </option>
+
+                                <option value="4th Year">
+                                    4th Year
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Password -->
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Create a password"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                onclick="togglePassword('password', this)"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Confirm Password -->
+
+                    <div class="form-group">
+
+                        <label for="confirmPassword">
+                            Confirm Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Re-enter your password"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                onclick="togglePassword('confirmPassword', this)"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Terms -->
+
+                    <div class="terms">
+
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            required
+                        >
+
+                        <label for="terms">
+                            I agree to use CircuitHub responsibly and provide
+                            genuine college information.
+                        </label>
+
+                    </div>
+
+
+                    <!-- Register -->
+
+                    <button
+                        type="submit"
+                        class="register-btn"
+                        id="registerBtn"
+                    >
+                        Create Account
+                    </button>
+
+
+                    <!-- Message -->
+
+                    <div
+                        id="message"
+                        class="message"
+                        role="alert"
+                    ></div>
+
+
+                </form>
+
+
+                <!-- Login -->
+
+                <div class="login-link">
+
+                    Already have an account?
+
+                    <a href="login.html">
+                        Login
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 VERIFICATION NOTE
+                 ========================================= -->
+
+            <div class="verification-note">
+
+                <i>🔒</i>
+
+                <span>
+                    Your account will be reviewed and verified by the
+                    <b>CircuitHub admin</b> before you can access the marketplace.
+                </span>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <script src="js/register.js"></script>
+
+</body>
+
+</html>
