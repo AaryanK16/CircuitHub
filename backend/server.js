@@ -6,6 +6,8 @@ const userRoutes = require("./routes/userRoutes");
 const authRoutes = require("./routes/authRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const profileRoutes = require("./routes/profileRoutes");
+const productRoutes = require("./routes/productRoutes");
+const buyRequestRoutes = require("./routes/buyRequestRoutes");
 require("dotenv").config();
 
 const app = express();
@@ -17,6 +19,8 @@ app.use("/api/users", userRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/profile", profileRoutes);
+app.use("/api/products", productRoutes);
+app.use("/api/buy-requests", buyRequestRoutes);
 
 app.get("/", (req, res) => {
     res.json({

@@ -32,7 +32,11 @@ async function login() {
 
         alert("Login successful! Welcome to CircuitHub.");
 
-        window.location.href = "marketplace.html";
+     if (data.user.role === "admin") {
+     window.location.href = "admin.html";
+     } else {
+     window.location.href = "marketplace.html";
+     }
 
     } catch (error) {
         console.error("Login error:", error);

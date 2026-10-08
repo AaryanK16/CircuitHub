@@ -1,38 +1,55 @@
-const products = [
-    {
-        name: "Arduino Uno",
-        category: "Arduino",
-        price: 450,
-        seller: "Student Seller",
-        department: "CSE",
-        year: "2nd Year",
-        image: "images/arduino.jpg"
-    },
-    {
-        name: "Ultrasonic Sensor",
-        category: "Sensors",
-        price: 120,
-        seller: "Student Seller",
-        department: "ENTC",
-        year: "2nd Year",
-        image: "images/ultrasonic.jpg"
-    },
-    {
-        name: "Jumper Wires",
-        category: "Components",
-        price: 80,
-        seller: "Student Seller",
-        department: "CSE",
-        year: "2nd Year",
-        image: "images/jumper-wires.jpg"
-    }
-];
-
 const productContainer = document.getElementById("productContainer");
 
-function displayProducts(productList) {
+let products = [];
 
+// LOAD PRODUCTS FROM BACKEND
+async function loadProducts() {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        alert("Please login to view products.");
+        window.location.href = "login.html";
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API_URL}/api/products`, {
+            method: "GET",
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(data.message || "Unable to load products.");
+            return;
+        }
+
+        products = data.products;
+
+        displayProducts(products);
+
+    } catch (error) {
+        console.error("Product loading error:", error);
+        alert("Unable to connect to CircuitHub server.");
+    }
+}
+
+
+// DISPLAY PRODUCTS
+function displayProducts(productList) {
     productContainer.innerHTML = "";
+
+    if (productList.length === 0) {
+        productContainer.innerHTML = `
+            <p style="text-align:center;">
+                No products available.
+            </p>
+        `;
+        return;
+    }
 
     productList.forEach(product => {
 
@@ -41,11 +58,11 @@ function displayProducts(productList) {
         card.className = "product-card";
 
         card.innerHTML = `
-    <img
-    src="${product.image}"
-    alt="${product.name}"
-    onerror="this.src='images/default-component.jpg'"
-    >
+            <img
+                src="${product.image}"
+                alt="${product.name}"
+                onerror="this.src='images/default-component.jpg'"
+            >
 
             <h2>${product.name}</h2>
 
@@ -63,7 +80,10 @@ function displayProducts(productList) {
                 Year: ${product.year}
             </div>
 
-            <button class="contact-btn" onclick="contactSeller('${product.seller}')">
+            <button
+                class="contact-btn"
+                onclick="contactSeller('${product._id}')"
+            >
                 Contact Seller
             </button>
         `;
@@ -72,7 +92,8 @@ function displayProducts(productList) {
     });
 }
 
-displayProducts(products);
+
+// SEARCH + CATEGORY FILTER
 function filterProducts() {
 
     const searchText =
@@ -98,6 +119,7 @@ function filterProducts() {
 }
 
 
+// SEARCH EVENTS
 document.getElementById("searchInput").addEventListener(
     "input",
     filterProducts
@@ -107,6 +129,72 @@ document.getElementById("categoryFilter").addEventListener(
     "change",
     filterProducts
 );
-function contactSeller(sellerName) {
-    alert("You can contact " + sellerName + " through CircuitHub.");
+
+
+// CONTACT SELLER
+async function contactSeller(productId) {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        alert("Please login to contact the seller.");
+        window.location.href = "login.html";
+        return;
+    }
+
+    const message = prompt(
+        "Enter a message for the seller:",
+        "Hi, I am interested in buying this component."
+    );
+
+    if (message === null) {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `${API_URL}/api/buy-requests`,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+
+                body: JSON.stringify({
+                    productId: productId,
+                    message: message.trim()
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(
+                data.message ||
+                "Unable to send buy request."
+            );
+            return;
+        }
+
+        alert(
+            "Buy request sent successfully!"
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Buy request error:",
+            error
+        );
+
+        alert(
+            "Unable to connect to CircuitHub server."
+        );
+    }
 }
+
+
+// START
+loadProducts();

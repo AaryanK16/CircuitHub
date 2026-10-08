@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Incoming Requests - CircuitHub</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #222;
+        }
+
+        .page {
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #666;
+        }
+
+        .requests-container {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .request-card {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .request-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .product-name {
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .buyer-info {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .message {
+            margin-top: 15px;
+            padding: 12px;
+            background: #f5f6f8;
+            border-radius: 8px;
+            color: #444;
+        }
+
+        .status {
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-accepted {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .actions {
+            margin-top: 18px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .actions button {
+            border: none;
+            padding: 10px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .accept-button {
+            background: #198754;
+            color: white;
+        }
+
+        .reject-button {
+            background: #dc3545;
+            color: white;
+        }
+
+        .empty {
+            text-align: center;
+            background: white;
+            padding: 50px 20px;
+            border-radius: 12px;
+            color: #666;
+        }
+
+        @media (max-width: 600px) {
+
+            .request-top {
+                flex-direction: column;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <main class="page">
+
+        <a
+            href="marketplace.html"
+            class="back-link"
+        >
+            ← Back to Marketplace
+        </a>
+
+        <header class="header">
+
+            <h1>Incoming Requests</h1>
+
+            <p>
+                View and manage purchase requests from students.
+            </p>
+
+        </header>
+
+        <section
+            id="requestsContainer"
+            class="requests-container"
+        >
+
+        </section>
+
+    </main>
+<script src="js/config.js"></script>
+<script src="js/seller-requests.js"></script>
+</body>
+
+</html>

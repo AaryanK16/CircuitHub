@@ -1,32 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>CircuitHub Admin Dashboard</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
             background: #f5f7fb;
             margin: 0;
-            padding: 0;
+            color: #1f2937;
         }
+
+        /* HEADER */
 
         header {
             background: #1f2937;
             color: white;
             padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
         }
 
         header h1 {
             margin: 0;
+            font-size: 24px;
         }
 
+        .admin-subtitle {
+            margin: 5px 0 0;
+            color: #d1d5db;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            background: #dc2626;
+            padding: 9px 16px;
+        }
+
+        .logout-btn:hover {
+            background: #b91c1c;
+        }
+
+        /* MAIN CONTAINER */
+
         .container {
-            max-width: 1000px;
-            margin: 40px auto;
+            max-width: 1100px;
+            margin: 35px auto;
             padding: 0 20px;
+        }
+
+        /* WELCOME */
+
+        .welcome-card {
+            background: white;
+            padding: 22px 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+        }
+
+        .welcome-card h2 {
+            margin: 0 0 7px;
+            font-size: 22px;
+        }
+
+        .welcome-card p {
+            margin: 0;
+            color: #6b7280;
+        }
+
+        /* NAVIGATION */
+
+        .dashboard-nav {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: white;
+            color: #374151;
+            border: 1px solid #d1d5db;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .nav-btn:hover {
+            background: #f3f4f6;
+        }
+
+        .nav-btn.active {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        /* SECTIONS */
+
+        .dashboard-section {
+            display: none;
+        }
+
+        .dashboard-section.active {
+            display: block;
         }
 
         .card {
@@ -34,20 +122,47 @@
             padding: 25px;
             border-radius: 12px;
             box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
         }
 
-        h2 {
-            margin-top: 0;
+        .section-heading {
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            margin: 0 0 6px;
             color: #1f2937;
         }
 
-        #status {
-            margin-bottom: 20px;
-            color: #555;
+        .section-heading p {
+            margin: 0;
+            color: #6b7280;
         }
 
+        /* STATUS */
+
+        .status {
+            margin-bottom: 20px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+
+        .status.success {
+            background: #ecfdf5;
+            color: #047857;
+        }
+
+        .status.error {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+        /* USER CARDS */
+
         .user-card {
-            border: 1px solid #ddd;
+            border: 1px solid #e5e7eb;
             border-radius: 10px;
             padding: 18px;
             margin-bottom: 15px;
@@ -55,6 +170,10 @@
             justify-content: space-between;
             align-items: center;
             gap: 20px;
+        }
+
+        .user-card:hover {
+            border-color: #bfdbfe;
         }
 
         .user-info h3 {
@@ -66,30 +185,160 @@
             color: #555;
         }
 
+        /* PRODUCT FORM */
+
+        .product-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #374151;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #2563eb;
+        }
+
+        .publish-btn {
+            grid-column: 1 / -1;
+            width: fit-content;
+            margin-top: 5px;
+        }
+
+        /* BUTTONS */
+
         button {
             background: #2563eb;
             color: white;
             border: none;
             padding: 10px 18px;
-            border-radius: 6px;
+            border-radius: 7px;
             cursor: pointer;
             font-size: 14px;
+            font-weight: 600;
         }
 
         button:hover {
             background: #1d4ed8;
         }
 
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .remove-btn {
+            background: #dc2626;
+        }
+
+        .remove-btn:hover {
+            background: #b91c1c;
+        }
+
+        /* PRODUCT CARDS */
+
+        .product-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .product-info h3 {
+            margin: 0 0 7px;
+        }
+
+        .product-info p {
+            margin: 4px 0;
+            color: #555;
+        }
+
+        .product-actions {
+            flex-shrink: 0;
+        }
+
+        /* EMPTY STATE */
+
         .empty {
             text-align: center;
-            padding: 30px;
+            padding: 35px 20px;
             color: #777;
         }
 
+        /* MOBILE */
+
         @media (max-width: 700px) {
-            .user-card {
+
+            header {
+                padding: 18px 20px;
+                align-items: flex-start;
+            }
+
+            header h1 {
+                font-size: 20px;
+            }
+
+            .container {
+                margin: 25px auto;
+                padding: 0 15px;
+            }
+
+            .user-card,
+            .product-card {
                 flex-direction: column;
                 align-items: flex-start;
+            }
+
+            .user-card button,
+            .product-actions,
+            .remove-btn {
+                width: 100%;
+            }
+
+            .product-form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width,
+            .publish-btn {
+                grid-column: auto;
+            }
+
+            .dashboard-nav {
+                flex-direction: column;
+            }
+
+            .nav-btn {
+                width: 100%;
             }
         }
     </style>
@@ -97,170 +346,1131 @@
 
 <body>
 
-<header>
-    <h1>CircuitHub Admin Dashboard</h1>
-</header>
+    <!-- HEADER -->
 
-<div class="container">
+    <header>
 
-    <div class="card">
+        <div>
+            <h1>CircuitHub Admin Dashboard</h1>
 
-        <h2>Pending Student Registrations</h2>
-
-        <div id="status">
-            Loading pending users...
+            <p class="admin-subtitle">
+                Manage students and marketplace products
+            </p>
         </div>
 
-        <div id="usersContainer"></div>
+        <button
+            class="logout-btn"
+            onclick="logout()">
+            Logout
+        </button>
 
-    </div>
+    </header>
 
-</div>
 
-<script>
-const user = JSON.parse(localStorage.getItem("user"));
+    <main class="container">
 
-if (!user || user.role !== "admin") {
-    alert("Admin access required.");
-    window.location.href = "login.html";
-}
-async function loadPendingUsers() {
+        <!-- WELCOME -->
 
-    const token = localStorage.getItem("token");
+        <div class="welcome-card">
 
-    if (!token) {
-        document.getElementById("status").innerText =
-            "Admin login required.";
-        return;
-    }
+            <h2>
+                Welcome, <span id="adminName">Admin</span>
+            </h2>
 
-    try {
+            <p>
+                Manage student verification and electronic marketplace listings.
+            </p>
 
-        const response = await fetch(
-            "http://localhost:5000/api/admin/pending-users",
-            {
-                headers: {
-                    Authorization: "Bearer " + token
-                }
-            }
-        );
+        </div>
 
-        const data = await response.json();
 
-        if (!response.ok) {
-            document.getElementById("status").innerText =
-                data.message || "Unable to load users.";
-            return;
-        }
+        <!-- NAVIGATION -->
 
-        const container =
-            document.getElementById("usersContainer");
+        <div class="dashboard-nav">
 
-        container.innerHTML = "";
+            <button
+                id="studentNavBtn"
+                class="nav-btn active"
+                onclick="showSection('students')">
 
-        if (data.users.length === 0) {
+                👨‍🎓 Student Verification
 
-            document.getElementById("status").innerText =
-                "No pending registrations.";
+            </button>
 
-            return;
-        }
+            <button
+                id="productNavBtn"
+                class="nav-btn"
+                onclick="showSection('products')">
 
-        document.getElementById("status").innerText =
-            data.users.length + " pending registration(s).";
+                📦 Product Management
 
-        data.users.forEach(user => {
+            </button>
 
-            const userCard = document.createElement("div");
+        </div>
 
-            userCard.className = "user-card";
 
-            userCard.innerHTML = `
-                <div class="user-info">
+        <!-- ========================================= -->
+        <!-- STUDENT VERIFICATION SECTION -->
+        <!-- ========================================= -->
 
-                    <h3>${user.fullName}</h3>
+        <section
+            id="studentsSection"
+            class="dashboard-section active">
 
-                    <p><strong>College ID:</strong> ${user.collegeId}</p>
+            <div class="card">
 
-                    <p><strong>Email:</strong> ${user.email}</p>
+                <div class="section-heading">
 
-                    <p><strong>Phone:</strong> ${user.phone}</p>
+                    <h2>
+                        Pending Student Registrations
+                    </h2>
 
-                    <p><strong>Branch:</strong> ${user.branch}</p>
-
-                    <p><strong>Year:</strong> ${user.year}</p>
+                    <p>
+                        Review and verify newly registered CircuitHub students.
+                    </p>
 
                 </div>
 
-                <button onclick="verifyUser('${user._id}', this)">
-                    Verify Student
-                </button>
-            `;
+                <div
+                    id="studentStatus"
+                    class="status">
 
-            container.appendChild(userCard);
-        });
+                    Loading pending users...
 
-    } catch (error) {
+                </div>
 
-        console.error(error);
+                <div id="usersContainer"></div>
 
-        document.getElementById("status").innerText =
-            "Unable to connect to CircuitHub server.";
-    }
-}
+            </div>
+
+        </section>
 
 
-async function verifyUser(userId, button) {
+        <!-- ========================================= -->
+        <!-- PRODUCT MANAGEMENT SECTION -->
+        <!-- ========================================= -->
 
-    button.disabled = true;
-    button.innerText = "Verifying...";
+        <section
+            id="productsSection"
+            class="dashboard-section">
 
-    try {
+
+            <!-- PUBLISH PRODUCT -->
+
+            <div class="card">
+
+                <div class="section-heading">
+
+                    <h2>
+                        Publish Product
+                    </h2>
+
+                    <p>
+                        Add an approved electronic component to the CircuitHub marketplace.
+                    </p>
+
+                </div>
+
+
+                <div
+                    id="productStatus"
+                    class="status"
+                    style="display:none;">
+                </div>
+
+
+                <form
+                    id="productForm"
+                    class="product-form">
+
+
+                    <div class="form-group">
+
+                        <label for="productName">
+                            Product Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="productName"
+                            placeholder="e.g. Arduino Uno"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="productCategory">
+                            Category
+                        </label>
+
+                        <select
+                            id="productCategory"
+                            required>
+
+                            <option value="">
+                                Select Category
+                            </option>
+
+                            <option value="Microcontroller">
+                                Microcontroller
+                            </option>
+
+                            <option value="Sensors">
+                                Sensors
+                            </option>
+
+                            <option value="Arduino">
+                                Arduino
+                            </option>
+
+                            <option value="Raspberry Pi">
+                                Raspberry Pi
+                            </option>
+
+                            <option value="Components">
+                                Components
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="productPrice">
+                            Price (₹)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="productPrice"
+                            placeholder="e.g. 450"
+                            min="0"
+                            step="1"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="productSeller">
+                            Seller Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="productSeller"
+                            placeholder="Student seller name"
+                            required>
+
+                    </div>
+                    <div class="form-group">
+                       <label for="productSellerCollegeId">
+                          Seller College ID
+                       </label>
+                       <input
+                           type="text"
+                           id="productSellerCollegeId"
+                           placeholder="e.g. CSE2026A001"
+                           required>
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="productDepartment">
+                            Department
+                        </label>
+
+                        <input
+                            type="text"
+                            id="productDepartment"
+                            placeholder="e.g. CSE"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="productYear">
+                            Year
+                        </label>
+
+                        <input
+                            type="text"
+                            id="productYear"
+                            placeholder="e.g. 2nd Year"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="productImage">
+                            Image URL
+                        </label>
+
+                        <input
+                            type="text"
+                            id="productImage"
+                            placeholder="Optional — leave empty for default image">
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        id="publishProductBtn"
+                        class="publish-btn">
+
+                        Publish Product
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- PUBLISHED PRODUCTS -->
+
+            <div class="card">
+
+                <div class="section-heading">
+
+                    <h2>
+                        Published Products
+                    </h2>
+
+                    <p>
+                        View products currently visible on the Buy page.
+                    </p>
+
+                </div>
+
+                <div
+                    id="productsStatus"
+                    class="status">
+
+                    Loading products...
+
+                </div>
+
+                <div id="productsContainer"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        /* =========================================
+           ADMIN AUTHENTICATION
+        ========================================= */
+
+        const user = JSON.parse(
+            localStorage.getItem("user")
+        );
 
         const token = localStorage.getItem("token");
 
-        const response = await fetch(
-            "http://localhost:5000/api/admin/verify-user/" + userId,
-            {
-                method: "PATCH",
 
-                headers: {
-                    Authorization: "Bearer " + token
-                }
-            }
-        );
+        if (!user || user.role !== "admin" || !token) {
 
-        const data = await response.json();
+            alert("Admin access required.");
 
-        if (!response.ok) {
+            window.location.href = "login.html";
 
-            alert(data.message || "Verification failed.");
-
-            button.disabled = false;
-            button.innerText = "Verify Student";
-
-            return;
         }
 
-        alert("Student verified successfully!");
+
+        /* =========================================
+           ADMIN NAME
+        ========================================= */
+
+        if (user) {
+
+            document.getElementById("adminName").textContent =
+                user.fullName || "Admin";
+
+        }
+
+
+        /* =========================================
+           SECTION NAVIGATION
+        ========================================= */
+
+        function showSection(section) {
+
+            const studentsSection =
+                document.getElementById("studentsSection");
+
+            const productsSection =
+                document.getElementById("productsSection");
+
+            const studentNavBtn =
+                document.getElementById("studentNavBtn");
+
+            const productNavBtn =
+                document.getElementById("productNavBtn");
+
+
+            if (section === "students") {
+
+                studentsSection.classList.add("active");
+
+                productsSection.classList.remove("active");
+
+                studentNavBtn.classList.add("active");
+
+                productNavBtn.classList.remove("active");
+
+                loadPendingUsers();
+
+            }
+
+
+            if (section === "products") {
+
+                studentsSection.classList.remove("active");
+
+                productsSection.classList.add("active");
+
+                studentNavBtn.classList.remove("active");
+
+                productNavBtn.classList.add("active");
+
+                loadPublishedProducts();
+
+            }
+
+        }
+
+
+        /* =========================================
+           LOAD PENDING STUDENTS
+        ========================================= */
+
+        async function loadPendingUsers() {
+
+            const status =
+                document.getElementById("studentStatus");
+
+            const container =
+                document.getElementById("usersContainer");
+
+
+            status.className = "status";
+
+            status.innerText =
+                "Loading pending users...";
+
+
+            try {
+
+                const response = await fetch(
+                    "http://localhost:5000/api/admin/pending-users",
+                    {
+                        headers: {
+                            Authorization: "Bearer " + token
+                        }
+                    }
+                );
+
+
+                const data =
+                    await response.json();
+
+
+                if (!response.ok) {
+
+                    status.className =
+                        "status error";
+
+                    status.innerText =
+                        data.message ||
+                        "Unable to load users.";
+
+                    return;
+
+                }
+
+
+                container.innerHTML = "";
+
+
+                if (!data.users || data.users.length === 0) {
+
+                    status.className =
+                        "status success";
+
+                    status.innerText =
+                        "No pending registrations.";
+
+                    container.innerHTML = `
+                        <div class="empty">
+                            All registered students are verified.
+                        </div>
+                    `;
+
+                    return;
+
+                }
+
+
+                status.className = "status";
+
+                status.innerText =
+                    data.users.length +
+                    " pending registration(s).";
+
+
+                data.users.forEach(student => {
+
+                    const userCard =
+                        document.createElement("div");
+
+                    userCard.className =
+                        "user-card";
+
+
+                    userCard.innerHTML = `
+
+                        <div class="user-info">
+
+                            <h3>
+                                ${student.fullName}
+                            </h3>
+
+                            <p>
+                                <strong>College ID:</strong>
+                                ${student.collegeId}
+                            </p>
+
+                            <p>
+                                <strong>Email:</strong>
+                                ${student.email}
+                            </p>
+
+                            <p>
+                                <strong>Phone:</strong>
+                                ${student.phone}
+                            </p>
+
+                            <p>
+                                <strong>Branch:</strong>
+                                ${student.branch}
+                            </p>
+
+                            <p>
+                                <strong>Year:</strong>
+                                ${student.year}
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            onclick="verifyUser('${student._id}', this)">
+
+                            Verify Student
+
+                        </button>
+
+                    `;
+
+
+                    container.appendChild(userCard);
+
+                });
+
+
+            } catch (error) {
+
+                console.error(
+                    "Pending users error:",
+                    error
+                );
+
+
+                status.className =
+                    "status error";
+
+                status.innerText =
+                    "Unable to connect to CircuitHub server.";
+
+            }
+
+        }
+
+
+        /* =========================================
+           VERIFY STUDENT
+        ========================================= */
+
+        async function verifyUser(userId, button) {
+
+            button.disabled = true;
+
+            button.innerText =
+                "Verifying...";
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "http://localhost:5000/api/admin/verify-user/" +
+                        userId,
+                        {
+                            method: "PATCH",
+
+                            headers: {
+                                Authorization:
+                                    "Bearer " + token
+                            }
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (!response.ok) {
+
+                    alert(
+                        data.message ||
+                        "Verification failed."
+                    );
+
+
+                    button.disabled = false;
+
+                    button.innerText =
+                        "Verify Student";
+
+                    return;
+
+                }
+
+
+                alert(
+                    "Student verified successfully!"
+                );
+
+
+                loadPendingUsers();
+
+
+            } catch (error) {
+
+                console.error(
+                    "Verification error:",
+                    error
+                );
+
+
+                alert(
+                    "Unable to connect to CircuitHub server."
+                );
+
+
+                button.disabled = false;
+
+                button.innerText =
+                    "Verify Student";
+
+            }
+
+        }
+
+
+        /* =========================================
+           PUBLISH PRODUCT
+        ========================================= */
+
+        document
+            .getElementById("productForm")
+            .addEventListener(
+                "submit",
+                async function(event) {
+
+                    event.preventDefault();
+
+
+                    const publishButton =
+                        document.getElementById(
+                            "publishProductBtn"
+                        );
+
+                    const status =
+                        document.getElementById(
+                            "productStatus"
+                        );
+
+
+                    publishButton.disabled = true;
+
+                    publishButton.innerText =
+                        "Publishing...";
+
+
+                    status.style.display =
+                        "block";
+
+                    status.className =
+                        "status";
+
+                    status.innerText =
+                        "Publishing product...";
+
+
+                    const productData = {
+
+                        name:
+                            document
+                                .getElementById("productName")
+                                .value
+                                .trim(),
+
+                        category:
+                            document
+                                .getElementById("productCategory")
+                                .value,
+
+                        price:
+                            Number(
+                                document
+                                    .getElementById("productPrice")
+                                    .value
+                            ),
+
+                        seller:
+                            document
+                                .getElementById("productSeller")
+                                .value
+                                .trim(),
+                        sellerCollegeId:
+                          document
+                               .getElementById("productSellerCollegeId")
+                               .value
+                               .trim(),
+                        department:
+                            document
+                                .getElementById("productDepartment")
+                                .value
+                                .trim(),
+
+                        year:
+                            document
+                                .getElementById("productYear")
+                                .value
+                                .trim(),
+
+                        image:
+                            document
+                                .getElementById("productImage")
+                                .value
+                                .trim()
+
+                    };
+
+
+                    try {
+
+                        const response =
+                            await fetch(
+                                "http://localhost:5000/api/products",
+                                {
+                                    method: "POST",
+
+                                    headers: {
+
+                                        "Content-Type":
+                                            "application/json",
+
+                                        "Authorization":
+                                            "Bearer " + token
+
+                                    },
+
+                                    body:
+                                        JSON.stringify(
+                                            productData
+                                        )
+
+                                }
+                            );
+
+
+                        const data =
+                            await response.json();
+
+
+                        if (!response.ok) {
+
+                            status.className =
+                                "status error";
+
+                            status.innerText =
+                                data.message ||
+                                "Unable to publish product.";
+
+                            return;
+
+                        }
+
+
+                        status.className =
+                            "status success";
+
+                        status.innerText =
+                            "Product published successfully!";
+
+
+                        document
+                            .getElementById("productForm")
+                            .reset();
+
+
+                        loadPublishedProducts();
+
+
+                    } catch (error) {
+
+                        console.error(
+                            "Product publish error:",
+                            error
+                        );
+
+
+                        status.className =
+                            "status error";
+
+                        status.innerText =
+                            "Unable to connect to CircuitHub server.";
+
+                    } finally {
+
+                        publishButton.disabled =
+                            false;
+
+                        publishButton.innerText =
+                            "Publish Product";
+
+                    }
+
+                }
+            );
+
+
+        /* =========================================
+           LOAD PUBLISHED PRODUCTS
+        ========================================= */
+
+        async function loadPublishedProducts() {
+
+            const status =
+                document.getElementById(
+                    "productsStatus"
+                );
+
+            const container =
+                document.getElementById(
+                    "productsContainer"
+                );
+
+
+            status.className =
+                "status";
+
+            status.innerText =
+                "Loading products...";
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "http://localhost:5000/api/products",
+                        {
+                            headers: {
+                                Authorization:
+                                    "Bearer " + token
+                            }
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (!response.ok) {
+
+                    status.className =
+                        "status error";
+
+                    status.innerText =
+                        data.message ||
+                        "Unable to load products.";
+
+                    return;
+
+                }
+
+
+                container.innerHTML = "";
+
+
+                if (!data.products ||
+                    data.products.length === 0) {
+
+                    status.className =
+                        "status success";
+
+                    status.innerText =
+                        "No published products.";
+
+                    container.innerHTML = `
+                        <div class="empty">
+                            No products are currently published.
+                        </div>
+                    `;
+
+                    return;
+
+                }
+
+
+                status.className =
+                    "status success";
+
+                status.innerText =
+                    data.products.length +
+                    " published product(s).";
+
+
+                data.products.forEach(product => {
+
+                    const productCard =
+                        document.createElement("div");
+
+                    productCard.className =
+                        "product-card";
+
+
+                    productCard.innerHTML = `
+
+                        <div class="product-info">
+
+                            <h3>
+                                ${product.name}
+                            </h3>
+
+                            <p>
+                                <strong>Category:</strong>
+                                ${product.category}
+                            </p>
+
+                            <p>
+                                <strong>Price:</strong>
+                                ₹${product.price}
+                            </p>
+
+                            <p>
+                                <strong>Seller:</strong>
+                                ${product.seller}
+                            </p>
+
+                            <p>
+                                <strong>Department:</strong>
+                                ${product.department}
+                            </p>
+
+                            <p>
+                                <strong>Year:</strong>
+                                ${product.year}
+                            </p>
+
+                        </div>
+
+
+                        <div class="product-actions">
+
+                            <button
+                                class="remove-btn"
+                                onclick="removeProduct('${product._id}', this)">
+
+                                Remove
+
+                            </button>
+
+                        </div>
+
+                    `;
+
+
+                    container.appendChild(
+                        productCard
+                    );
+
+                });
+
+
+            } catch (error) {
+
+                console.error(
+                    "Product loading error:",
+                    error
+                );
+
+
+                status.className =
+                    "status error";
+
+                status.innerText =
+                    "Unable to connect to CircuitHub server.";
+
+            }
+
+        }
+
+
+        /* =========================================
+           REMOVE PRODUCT
+        ========================================= */
+
+        async function removeProduct(
+            productId,
+            button
+        ) {
+
+            const confirmation =
+                confirm(
+                    "Are you sure you want to remove this product?"
+                );
+
+
+            if (!confirmation) {
+                return;
+            }
+
+
+            button.disabled = true;
+
+            button.innerText =
+                "Removing...";
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "http://localhost:5000/api/products/remove/" +
+                        productId,
+                        {
+                            method: "PATCH",
+
+                            headers: {
+                                Authorization:
+                                    "Bearer " + token
+                            }
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (!response.ok) {
+
+                    alert(
+                        data.message ||
+                        "Unable to remove product."
+                    );
+
+
+                    button.disabled = false;
+
+                    button.innerText =
+                        "Remove";
+
+                    return;
+
+                }
+
+
+                alert(
+                    "Product removed successfully!"
+                );
+
+
+                loadPublishedProducts();
+
+
+            } catch (error) {
+
+                console.error(
+                    "Product removal error:",
+                    error
+                );
+
+
+                alert(
+                    "Unable to connect to CircuitHub server."
+                );
+
+
+                button.disabled = false;
+
+                button.innerText =
+                    "Remove";
+
+            }
+
+        }
+
+
+        /* =========================================
+           LOGOUT
+        ========================================= */
+
+        function logout() {
+
+            localStorage.removeItem("token");
+
+            localStorage.removeItem("user");
+
+            window.location.href =
+                "login.html";
+
+        }
+
+
+        /* =========================================
+           INITIAL LOAD
+        ========================================= */
 
         loadPendingUsers();
 
-    } catch (error) {
-
-        console.error(error);
-
-        alert("Unable to connect to CircuitHub server.");
-
-        button.disabled = false;
-        button.innerText = "Verify Student";
-    }
-}
-
-
-loadPendingUsers();
-
-</script>
+    </script>
 
 </body>
+
 </html>

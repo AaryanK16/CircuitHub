@@ -1,55 +1,22 @@
-/*
-    CIRCUITHUB
-    REQUESTS PAGE
-
-    Frontend prototype:
-    Purchase requests are generated from Buy listings.
-
-    Backend/database can replace the sample data later.
-*/
-
-
 "use strict";
+
+/* =========================================
+   AUTHENTICATION
+========================================= */
+
+const token = localStorage.getItem("token");
+
+if (!token) {
+    alert("Please login to view your requests.");
+    window.location.href = "login.html";
+}
 
 
 /* =========================================
-   SAMPLE REQUEST DATA
+   REQUEST DATA
 ========================================= */
 
-const requests = [
-    {
-        id: 1,
-        component: "Arduino Uno",
-        seller: "Student Seller",
-        price: 450,
-        quantity: 1,
-        requestedOn: "6 Oct 2026",
-        description: "Requested for mini project.",
-        status: "pending"
-    },
-
-    {
-        id: 2,
-        component: "Ultrasonic Sensor",
-        seller: "Student Seller",
-        price: 120,
-        quantity: 2,
-        requestedOn: "5 Oct 2026",
-        description: "Required for obstacle detection project.",
-        status: "accepted"
-    },
-
-    {
-        id: 3,
-        component: "Jumper Wires",
-        seller: "Student Seller",
-        price: 80,
-        quantity: 1,
-        requestedOn: "3 Oct 2026",
-        description: "Required for circuit connections.",
-        status: "rejected"
-    }
-];
+let requests = [];
 
 
 /* =========================================
@@ -93,6 +60,65 @@ function getStatusClass(status) {
 
 
 /* =========================================
+   LOAD REQUESTS FROM BACKEND
+========================================= */
+
+async function loadRequests() {
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/api/buy-requests/my-requests`,
+            {
+                method: "GET",
+
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            alert(
+                data.message ||
+                "Unable to load your requests."
+            );
+
+            return;
+        }
+
+        requests = data.requests || [];
+
+        filterRequests();
+
+    } catch (error) {
+
+        console.error(
+            "Request loading error:",
+            error
+        );
+
+        requestsContainer.innerHTML = "";
+
+        emptyState.classList.remove("hidden");
+
+        emptyState.querySelector("h2").textContent =
+            "Unable to load requests";
+
+        emptyState.querySelector("p").textContent =
+            "Please check your connection and try again.";
+
+        if (typeof lucide !== "undefined") {
+            lucide.createIcons();
+        }
+    }
+}
+
+
+/* =========================================
    DISPLAY REQUESTS
 ========================================= */
 
@@ -103,6 +129,12 @@ function displayRequests(requestList) {
     if (requestList.length === 0) {
 
         emptyState.classList.remove("hidden");
+
+        emptyState.querySelector("h2").textContent =
+            "No requests found";
+
+        emptyState.querySelector("p").textContent =
+            "Your component purchase requests will appear here.";
 
         if (typeof lucide !== "undefined") {
             lucide.createIcons();
@@ -122,6 +154,17 @@ function displayRequests(requestList) {
         card.className = "request-card";
 
 
+        const requestedDate =
+            request.createdAt
+                ? new Date(request.createdAt)
+                    .toLocaleDateString("en-IN", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric"
+                    })
+                : "Date unavailable";
+
+
         const canCancel =
             request.status === "pending";
 
@@ -133,30 +176,26 @@ function displayRequests(requestList) {
 
             <div class="request-info">
 
-                <h2>${request.component}</h2>
+                <h2>${request.productName}</h2>
 
                 <div class="request-meta">
 
                     <span>
-                        Seller: ${request.seller}
+                        Seller: ${request.sellerName}
                     </span>
 
                     <span>
-                        Price: ₹${request.price}
-                    </span>
-
-                    <span>
-                        Quantity: ${request.quantity}
-                    </span>
-
-                    <span>
-                        ${request.requestedOn}
+                        ${requestedDate}
                     </span>
 
                 </div>
 
                 <p class="request-description">
-                    ${request.description}
+                    ${
+                        request.message
+                            ? request.message
+                            : "No message provided."
+                    }
                 </p>
 
             </div>
@@ -171,7 +210,7 @@ function displayRequests(requestList) {
                     type="button"
                     class="action-button view-button"
                     data-action="view"
-                    data-id="${request.id}"
+                    data-id="${request._id}"
                 >
                     View
                 </button>
@@ -183,7 +222,7 @@ function displayRequests(requestList) {
                                 type="button"
                                 class="action-button cancel-button"
                                 data-action="cancel"
-                                data-id="${request.id}"
+                                data-id="${request._id}"
                             >
                                 Cancel
                             </button>
@@ -225,14 +264,18 @@ function filterRequests() {
     const filteredRequests =
         requests.filter(function (request) {
 
-            const matchesSearch =
-                request.component
-                    .toLowerCase()
-                    .includes(searchText) ||
+            const productName =
+                (request.productName || "")
+                    .toLowerCase();
 
-                request.seller
-                    .toLowerCase()
-                    .includes(searchText);
+            const sellerName =
+                (request.sellerName || "")
+                    .toLowerCase();
+
+
+            const matchesSearch =
+                productName.includes(searchText) ||
+                sellerName.includes(searchText);
 
 
             const matchesStatus =
@@ -256,7 +299,9 @@ function viewRequest(requestId) {
 
     const request =
         requests.find(function (item) {
-            return item.id === requestId;
+
+            return item._id === requestId;
+
         });
 
 
@@ -265,12 +310,35 @@ function viewRequest(requestId) {
     }
 
 
+    const requestedDate =
+        request.createdAt
+            ? new Date(request.createdAt)
+                .toLocaleDateString("en-IN", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric"
+                })
+            : "Date unavailable";
+
+
     alert(
-        "Component: " + request.component +
-        "\nSeller: " + request.seller +
-        "\nPrice: ₹" + request.price +
-        "\nQuantity: " + request.quantity +
-        "\nStatus: " + getStatusLabel(request.status)
+        "Component: " +
+        request.productName +
+
+        "\nSeller: " +
+        request.sellerName +
+
+        "\nMessage: " +
+        (
+            request.message ||
+            "No message provided."
+        ) +
+
+        "\nStatus: " +
+        getStatusLabel(request.status) +
+
+        "\nRequested on: " +
+        requestedDate
     );
 }
 
@@ -279,11 +347,13 @@ function viewRequest(requestId) {
    CANCEL REQUEST
 ========================================= */
 
-function cancelRequest(requestId) {
+async function cancelRequest(requestId) {
 
     const request =
         requests.find(function (item) {
-            return item.id === requestId;
+
+            return item._id === requestId;
+
         });
 
 
@@ -294,7 +364,7 @@ function cancelRequest(requestId) {
 
     const confirmed =
         confirm(
-            `Cancel your purchase request for ${request.component}?`
+            `Cancel your purchase request for ${request.productName}?`
         );
 
 
@@ -303,12 +373,16 @@ function cancelRequest(requestId) {
     }
 
 
-    request.status = "cancelled";
+    /*
+        Cancellation API will be added
+        in the next backend step.
 
-    filterRequests();
+        For now we only show a message.
+    */
 
-
-    alert("Purchase request cancelled.");
+    alert(
+        "Request cancellation will be available soon."
+    );
 }
 
 
@@ -321,7 +395,9 @@ requestsContainer.addEventListener(
     function (event) {
 
         const button =
-            event.target.closest("button[data-action]");
+            event.target.closest(
+                "button[data-action]"
+            );
 
 
         if (!button) {
@@ -330,7 +406,7 @@ requestsContainer.addEventListener(
 
 
         const requestId =
-            Number(button.dataset.id);
+            button.dataset.id;
 
 
         const action =
@@ -338,12 +414,16 @@ requestsContainer.addEventListener(
 
 
         if (action === "view") {
+
             viewRequest(requestId);
+
         }
 
 
         if (action === "cancel") {
+
             cancelRequest(requestId);
+
         }
 
     }
@@ -370,11 +450,4 @@ statusFilter.addEventListener(
    INITIALIZE
 ========================================= */
 
-document.addEventListener(
-    "DOMContentLoaded",
-    function () {
-
-        displayRequests(requests);
-
-    }
-);
+loadRequests();
