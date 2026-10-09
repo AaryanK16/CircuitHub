@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -17,13 +18,10 @@
         <!-- Header -->
         <header class="profile-header">
 
-            <a href="marketplace.html" class="back-button">
-                ←
-            </a>
+            <a href="marketplace.html" class="back-button">←</a>
 
             <div class="header-text">
                 <h1>My Profile</h1>
-
                 <p>
                     View your verified CircuitHub<br>
                     account information.
@@ -32,240 +30,120 @@
 
         </header>
 
-
         <!-- Profile Summary -->
         <section class="profile-summary">
 
             <div class="profile-picture-container">
-
                 <img
                     id="profileImage"
                     src="images/default-component.jpg"
                     alt="Profile Photo"
                     class="profile-picture"
                 >
-
             </div>
-
 
             <div class="profile-main-info">
 
                 <div class="name-row">
-
-                    <h2 id="profileName">
-                        Loading...
-                    </h2>
-
+                    <h2 id="profileName">Loading...</h2>
                 </div>
 
-
-                <!-- Admin controlled status -->
-                <div
-                    id="accountStatus"
-                    class="verified-badge"
-                >
+                <div id="accountStatus" class="verified-badge">
                     <span>✓</span>
                     Loading...
                 </div>
 
-
                 <div class="student-basic-info">
-
-                    <span id="studentYear">
-                        —
-                    </span>
-
+                    <span id="studentYear">—</span>
                     <span class="separator">|</span>
-
-                    <span id="studentBranch">
-                        —
-                    </span>
-
+                    <span id="studentBranch">—</span>
                 </div>
-
 
                 <p class="college-text">
                     JSPM College, Hadapsar
                 </p>
 
-
                 <div class="student-id">
-
                     <span>Student ID</span>
-
-                    <strong id="studentId">
-                        —
-                    </strong>
-
+                    <strong id="studentId">—</strong>
                 </div>
 
             </div>
 
         </section>
-
 
         <!-- Personal Information -->
         <section class="information-section">
 
-            <h2 class="section-title">
-                Personal Information
-            </h2>
-
+            <h2 class="section-title">Personal Information</h2>
 
             <!-- Full Name -->
             <div class="information-card">
-
-                <div class="info-icon">
-                    👤
-                </div>
-
+                <div class="info-icon">👤</div>
                 <div class="info-content">
-
-                    <span class="info-label">
-                        Full Name
-                    </span>
-
-                    <span
-                        id="fullNameValue"
-                        class="info-value"
-                    >
-                        Loading...
-                    </span>
-
+                    <span class="info-label">Full Name</span>
+                    <span id="fullNameValue" class="info-value">Loading...</span>
                 </div>
-
             </div>
-
 
             <!-- Email -->
             <div class="information-card">
-
-                <div class="info-icon">
-                    ✉
-                </div>
-
+                <div class="info-icon">✉</div>
                 <div class="info-content">
-
-                    <span class="info-label">
-                        Email Address
-                    </span>
-
-                    <span
-                        id="emailValue"
-                        class="info-value"
-                    >
-                        Loading...
-                    </span>
-
+                    <span class="info-label">Email Address</span>
+                    <span id="emailValue" class="info-value">Loading...</span>
                 </div>
-
             </div>
-
 
             <!-- Phone -->
             <div class="information-card">
-
-                <div class="info-icon">
-                    ☎
-                </div>
-
+                <div class="info-icon">☎</div>
                 <div class="info-content">
-
-                    <span class="info-label">
-                        Phone Number
-                    </span>
-
-                    <span
-                        id="phoneValue"
-                        class="info-value"
-                    >
-                        Loading...
-                    </span>
-
+                    <span class="info-label">Phone Number</span>
+                    <span id="phoneValue" class="info-value">Loading...</span>
                 </div>
-
             </div>
-
 
             <!-- Branch -->
             <div class="information-card">
-
-                <div class="info-icon">
-                    🏫
-                </div>
-
+                <div class="info-icon">🏫</div>
                 <div class="info-content">
-
-                    <span class="info-label">
-                        Branch
-                    </span>
-
-                    <span
-                        id="branchValue"
-                        class="info-value"
-                    >
-                        Loading...
-                    </span>
-
+                    <span class="info-label">Branch</span>
+                    <span id="branchValue" class="info-value">Loading...</span>
                 </div>
-
             </div>
-
 
             <!-- Student ID -->
             <div class="information-card">
-
-                <div class="info-icon">
-                    ▣
-                </div>
-
+                <div class="info-icon">▣</div>
                 <div class="info-content">
-
-                    <span class="info-label">
-                        Student ID
-                    </span>
-
-                    <strong id="studentIdValue">
-                        Loading...
-                    </strong>
-
+                    <span class="info-label">Student ID</span>
+                    <strong id="studentIdValue">Loading...</strong>
                 </div>
-
             </div>
-
 
             <!-- Account Status -->
             <div class="information-card status-card">
-
-                <div class="info-icon">
-                    🛡
-                </div>
-
+                <div class="info-icon">🛡</div>
                 <div class="info-content">
-
-                    <span class="info-label">
-                        Account Status
-                    </span>
-
-                    <span
-                        id="statusValue"
-                        class="info-value verified-text"
-                    >
+                    <span class="info-label">Account Status</span>
+                    <span id="statusValue" class="info-value verified-text">
                         Loading...
                     </span>
-
                 </div>
-
-                <div class="admin-status-label">
-                    Admin
-                </div>
-
+                <div class="admin-status-label">Admin</div>
             </div>
 
         </section>
 
-    </div>
+        <!-- Logout Section -->
+        <section class="logout-section">
+            <button type="button" id="logoutButton" class="logout-button">
+                Logout
+            </button>
+        </section>
 
+    </div>
 
     <!-- API Configuration -->
     <script src="js/config.js"></script>
@@ -273,6 +151,22 @@
     <!-- Profile Logic -->
     <script src="js/profile.js"></script>
 
-</body>
+    <!-- Logout Logic -->
+    <script>
+        document.getElementById("logoutButton").addEventListener("click", function () {
+            const confirmLogout = confirm("Are you sure you want to logout?");
 
+            if (!confirmLogout) {
+                return;
+            }
+
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+
+            window.location.replace("login.html");
+        });
+    </script>
+
+</body>
 </html>
+```

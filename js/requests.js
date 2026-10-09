@@ -1,3 +1,4 @@
+
 "use strict";
 
 /* =========================================
@@ -41,10 +42,10 @@ const statusFilter =
 ========================================= */
 
 function getStatusLabel(status) {
-
     const labels = {
         pending: "Pending",
-        accepted: "Accepted",
+        accepted: "In Process",
+        completed: "Completed",
         rejected: "Rejected",
         cancelled: "Cancelled"
     };
@@ -52,9 +53,7 @@ function getStatusLabel(status) {
     return labels[status] || "Unknown";
 }
 
-
 function getStatusClass(status) {
-
     return `status-${status}`;
 }
 
@@ -64,14 +63,11 @@ function getStatusClass(status) {
 ========================================= */
 
 async function loadRequests() {
-
     try {
-
         const response = await fetch(
             `${API_URL}/api/buy-requests/my-requests`,
             {
                 method: "GET",
-
                 headers: {
                     "Authorization": `Bearer ${token}`
                 }
@@ -81,28 +77,17 @@ async function loadRequests() {
         const data = await response.json();
 
         if (!response.ok) {
-
-            alert(
-                data.message ||
-                "Unable to load your requests."
-            );
-
+            alert(data.message || "Unable to load your requests.");
             return;
         }
 
         requests = data.requests || [];
-
         filterRequests();
 
     } catch (error) {
-
-        console.error(
-            "Request loading error:",
-            error
-        );
+        console.error("Request loading error:", error);
 
         requestsContainer.innerHTML = "";
-
         emptyState.classList.remove("hidden");
 
         emptyState.querySelector("h2").textContent =
@@ -123,11 +108,9 @@ async function loadRequests() {
 ========================================= */
 
 function displayRequests(requestList) {
-
     requestsContainer.innerHTML = "";
 
     if (requestList.length === 0) {
-
         emptyState.classList.remove("hidden");
 
         emptyState.querySelector("h2").textContent =
@@ -145,29 +128,23 @@ function displayRequests(requestList) {
 
     emptyState.classList.add("hidden");
 
-
     requestList.forEach(function (request) {
-
-        const card =
-            document.createElement("article");
-
+        const card = document.createElement("article");
         card.className = "request-card";
 
+        const requestedDate = request.createdAt
+            ? new Date(request.createdAt).toLocaleDateString(
+                "en-IN",
+                {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric"
+                }
+            )
+            : "Date unavailable";
 
-        const requestedDate =
-            request.createdAt
-                ? new Date(request.createdAt)
-                    .toLocaleDateString("en-IN", {
-                        day: "numeric",
-                        month: "short",
-                        year: "numeric"
-                    })
-                : "Date unavailable";
-
-
-        const canCancel =
-            request.status === "pending";
-
+        const canCancel = request.status === "pending";
+        const canConfirmReceipt = request.status === "accepted";
 
         card.innerHTML = `
             <div class="component-icon">
@@ -175,29 +152,33 @@ function displayRequests(requestList) {
             </div>
 
             <div class="request-info">
-
-                <h2>${request.productName}</h2>
+                <h2>${escapeHTML(request.productName)}</h2>
 
                 <div class="request-meta">
-
                     <span>
-                        Seller: ${request.sellerName}
+                        Seller: ${escapeHTML(request.sellerName)}
                     </span>
-
-                    <span>
-                        ${requestedDate}
-                    </span>
-
+                    <span>${requestedDate}</span>
                 </div>
 
                 <p class="request-description">
                     ${
                         request.message
-                            ? request.message
+                            ? escapeHTML(request.message)
                             : "No message provided."
                     }
                 </p>
 
+                ${
+                    canConfirmReceipt
+                        ? `
+                            <p class="receipt-note">
+                                Once you have physically received the
+                                component, confirm it below.
+                            </p>
+                        `
+                        : ""
+                }
             </div>
 
             <span class="status-badge ${getStatusClass(request.status)}">
@@ -205,7 +186,6 @@ function displayRequests(requestList) {
             </span>
 
             <div class="request-actions">
-
                 <button
                     type="button"
                     class="action-button view-button"
@@ -230,14 +210,25 @@ function displayRequests(requestList) {
                         : ""
                 }
 
+                ${
+                    canConfirmReceipt
+                        ? `
+                            <button
+                                type="button"
+                                class="action-button receive-button"
+                                data-action="received"
+                                data-id="${request._id}"
+                            >
+                                Mark as Received
+                            </button>
+                        `
+                        : ""
+                }
             </div>
         `;
 
-
         requestsContainer.appendChild(card);
-
     });
-
 
     if (typeof lucide !== "undefined") {
         lucide.createIcons();
@@ -246,46 +237,46 @@ function displayRequests(requestList) {
 
 
 /* =========================================
+   BASIC HTML ESCAPING
+========================================= */
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function (character) {
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        };
+
+        return entities[character];
+    });
+}
+
+
+/* =========================================
    FILTER REQUESTS
 ========================================= */
 
 function filterRequests() {
+    const searchText = searchInput.value.trim().toLowerCase();
+    const selectedStatus = statusFilter.value;
 
-    const searchText =
-        searchInput.value
-            .trim()
-            .toLowerCase();
+    const filteredRequests = requests.filter(function (request) {
+        const productName = (request.productName || "").toLowerCase();
+        const sellerName = (request.sellerName || "").toLowerCase();
 
+        const matchesSearch =
+            productName.includes(searchText) ||
+            sellerName.includes(searchText);
 
-    const selectedStatus =
-        statusFilter.value;
+        const matchesStatus =
+            selectedStatus === "all" ||
+            request.status === selectedStatus;
 
-
-    const filteredRequests =
-        requests.filter(function (request) {
-
-            const productName =
-                (request.productName || "")
-                    .toLowerCase();
-
-            const sellerName =
-                (request.sellerName || "")
-                    .toLowerCase();
-
-
-            const matchesSearch =
-                productName.includes(searchText) ||
-                sellerName.includes(searchText);
-
-
-            const matchesStatus =
-                selectedStatus === "all" ||
-                request.status === selectedStatus;
-
-
-            return matchesSearch && matchesStatus;
-        });
-
+        return matchesSearch && matchesStatus;
+    });
 
     displayRequests(filteredRequests);
 }
@@ -296,49 +287,31 @@ function filterRequests() {
 ========================================= */
 
 function viewRequest(requestId) {
-
-    const request =
-        requests.find(function (item) {
-
-            return item._id === requestId;
-
-        });
-
+    const request = requests.find(function (item) {
+        return item._id === requestId;
+    });
 
     if (!request) {
         return;
     }
 
-
-    const requestedDate =
-        request.createdAt
-            ? new Date(request.createdAt)
-                .toLocaleDateString("en-IN", {
-                    day: "numeric",
-                    month: "short",
-                    year: "numeric"
-                })
-            : "Date unavailable";
-
+    const requestedDate = request.createdAt
+        ? new Date(request.createdAt).toLocaleDateString(
+            "en-IN",
+            {
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+            }
+        )
+        : "Date unavailable";
 
     alert(
-        "Component: " +
-        request.productName +
-
-        "\nSeller: " +
-        request.sellerName +
-
-        "\nMessage: " +
-        (
-            request.message ||
-            "No message provided."
-        ) +
-
-        "\nStatus: " +
-        getStatusLabel(request.status) +
-
-        "\nRequested on: " +
-        requestedDate
+        "Component: " + request.productName +
+        "\nSeller: " + request.sellerName +
+        "\nMessage: " + (request.message || "No message provided.") +
+        "\nStatus: " + getStatusLabel(request.status) +
+        "\nRequested on: " + requestedDate
     );
 }
 
@@ -348,41 +321,77 @@ function viewRequest(requestId) {
 ========================================= */
 
 async function cancelRequest(requestId) {
-
-    const request =
-        requests.find(function (item) {
-
-            return item._id === requestId;
-
-        });
-
+    const request = requests.find(function (item) {
+        return item._id === requestId;
+    });
 
     if (!request || request.status !== "pending") {
         return;
     }
 
-
-    const confirmed =
-        confirm(
-            `Cancel your purchase request for ${request.productName}?`
-        );
-
+    const confirmed = confirm(
+        `Cancel your purchase request for ${request.productName}?`
+    );
 
     if (!confirmed) {
         return;
     }
 
+    alert("Request cancellation will be available soon.");
+}
 
-    /*
-        Cancellation API will be added
-        in the next backend step.
 
-        For now we only show a message.
-    */
+/* =========================================
+   CONFIRM PRODUCT RECEIPT
+========================================= */
 
-    alert(
-        "Request cancellation will be available soon."
+async function confirmReceipt(requestId) {
+    const request = requests.find(function (item) {
+        return item._id === requestId;
+    });
+
+    if (!request || request.status !== "accepted") {
+        return;
+    }
+
+    const confirmed = confirm(
+        `Have you physically received "${request.productName}" from the seller?\n\n` +
+        "Only confirm if you have actually received the component."
     );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `${API_URL}/api/buy-requests/${requestId}/confirm-received`,
+            {
+                method: "PATCH",
+                headers: {
+                    "Authorization": `Bearer ${token}`,
+                    "Content-Type": "application/json"
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(data.message || "Unable to confirm receipt.");
+            return;
+        }
+
+        alert(
+            "Receipt confirmed! The transaction is now completed."
+        );
+
+        await loadRequests();
+
+    } catch (error) {
+        console.error("Receipt confirmation error:", error);
+        alert("Unable to connect to the server. Please try again.");
+    }
 }
 
 
@@ -390,60 +399,36 @@ async function cancelRequest(requestId) {
    BUTTON EVENTS
 ========================================= */
 
-requestsContainer.addEventListener(
-    "click",
-    function (event) {
+requestsContainer.addEventListener("click", function (event) {
+    const button = event.target.closest("button[data-action]");
 
-        const button =
-            event.target.closest(
-                "button[data-action]"
-            );
-
-
-        if (!button) {
-            return;
-        }
-
-
-        const requestId =
-            button.dataset.id;
-
-
-        const action =
-            button.dataset.action;
-
-
-        if (action === "view") {
-
-            viewRequest(requestId);
-
-        }
-
-
-        if (action === "cancel") {
-
-            cancelRequest(requestId);
-
-        }
-
+    if (!button) {
+        return;
     }
-);
+
+    const requestId = button.dataset.id;
+    const action = button.dataset.action;
+
+    if (action === "view") {
+        viewRequest(requestId);
+    }
+
+    if (action === "cancel") {
+        cancelRequest(requestId);
+    }
+
+    if (action === "received") {
+        confirmReceipt(requestId);
+    }
+});
 
 
 /* =========================================
    SEARCH + FILTER
 ========================================= */
 
-searchInput.addEventListener(
-    "input",
-    filterRequests
-);
-
-
-statusFilter.addEventListener(
-    "change",
-    filterRequests
-);
+searchInput.addEventListener("input", filterRequests);
+statusFilter.addEventListener("change", filterRequests);
 
 
 /* =========================================
