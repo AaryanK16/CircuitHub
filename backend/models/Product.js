@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 
 const productSchema = new mongoose.Schema(
@@ -25,6 +26,7 @@ const productSchema = new mongoose.Schema(
             required: true,
             trim: true
         },
+
         sellerId: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "User",
@@ -50,7 +52,7 @@ const productSchema = new mongoose.Schema(
 
         status: {
             type: String,
-            enum: ["pending", "published", "removed"],
+            enum: ["pending", "published", "in_process", "sold", "removed"],
             default: "published"
         }
     },
@@ -58,6 +60,7 @@ const productSchema = new mongoose.Schema(
         timestamps: true
     }
 );
+
 module.exports =
     mongoose.models.Product ||
     mongoose.model("Product", productSchema);

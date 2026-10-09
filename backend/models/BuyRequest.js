@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 
 const buyRequestSchema = new mongoose.Schema(
@@ -10,8 +11,7 @@ const buyRequestSchema = new mongoose.Schema(
 
         productName: {
             type: String,
-            required: true,
-            trim: true
+            required: true
         },
 
         buyerId: {
@@ -22,35 +22,33 @@ const buyRequestSchema = new mongoose.Schema(
 
         buyerName: {
             type: String,
-            required: true,
-            trim: true
+            required: true
         },
 
         buyerEmail: {
             type: String,
-            required: true,
-            trim: true
+            required: true
         },
 
         sellerName: {
             type: String,
-            required: true,
-            trim: true
+            required: true
         },
+
         sellerId: {
-          type: mongoose.Schema.Types.ObjectId,
-          ref: "User",
-          required: true
-     },
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            required: true
+        },
+
         message: {
             type: String,
-            trim: true,
             default: ""
         },
 
         status: {
             type: String,
-            enum: ["pending", "accepted", "rejected"],
+            enum: ["pending", "accepted", "rejected", "completed"],
             default: "pending"
         }
     },
@@ -59,4 +57,6 @@ const buyRequestSchema = new mongoose.Schema(
     }
 );
 
-module.exports = mongoose.model("BuyRequest", buyRequestSchema);
+module.exports =
+    mongoose.models.BuyRequest ||
+    mongoose.model("BuyRequest", buyRequestSchema);

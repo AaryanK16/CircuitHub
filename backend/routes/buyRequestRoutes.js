@@ -1,19 +1,26 @@
+
 const express = require("express");
 const BuyRequest = require("../models/BuyRequest");
 const Product = require("../models/product");
 const User = require("../models/User");
+const Notification = require("../models/Notification");
 const authMiddleware = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
+// HELPER: CREATE NOTIFICATION
+async function createNotification(data) {
+    try {
+        await Notification.create(data);
+    } catch (error) {
+        console.error("Notification creation error:", error.message);
+    }
+}
 
 // CREATE BUY REQUEST
 router.post("/", authMiddleware, async (req, res) => {
     try {
-        const {
-            productId,
-            message
-        } = req.body;
+        const { productId, message } = req.body;
 
         if (!productId) {
             return res.status(400).json({
@@ -21,7 +28,6 @@ router.post("/", authMiddleware, async (req, res) => {
             });
         }
 
-        // Find product
         const product = await Product.findById(productId);
 
         if (!product || product.status !== "published") {
@@ -30,7 +36,6 @@ router.post("/", authMiddleware, async (req, res) => {
             });
         }
 
-        // Find buyer
         const buyer = await User.findById(req.userId);
 
         if (!buyer) {
@@ -39,110 +44,96 @@ router.post("/", authMiddleware, async (req, res) => {
             });
         }
 
-        // Create request
+        if (product.sellerId.toString() === buyer._id.toString()) {
+            return res.status(400).json({
+                message: "You cannot request your own product."
+            });
+        }
+
         const buyRequest = new BuyRequest({
             productId: product._id,
             productName: product.name,
-
             buyerId: buyer._id,
             buyerName: buyer.fullName,
             buyerEmail: buyer.email,
-
             sellerName: product.seller,
             sellerId: product.sellerId,
-
             message: message ? message.trim() : "",
-
             status: "pending"
         });
 
         await buyRequest.save();
 
-        res.status(201).json({
+        await createNotification({
+            userId: product.sellerId,
+            title: "New buy request",
+            message: buyer.fullName + " has requested to buy " + product.name + ".",
+            type: "buy_request",
+            relatedRequestId: buyRequest._id
+        });
+
+        return res.status(201).json({
             message: "Buy request sent successfully!",
             request: buyRequest
         });
 
     } catch (error) {
+        console.error("Buy request creation error:", error.message);
 
-        console.error(
-            "Buy request creation error:",
-            error.message
-        );
-
-        res.status(500).json({
+        return res.status(500).json({
             message: "Unable to send buy request."
         });
     }
 });
 
-
-// GET BUY REQUESTS OF CURRENT BUYER
+// GET REQUESTS OF CURRENT BUYER
 router.get("/my-requests", authMiddleware, async (req, res) => {
     try {
-
         const requests = await BuyRequest.find({
             buyerId: req.userId
-        }).sort({
-            createdAt: -1
-        });
+        }).sort({ createdAt: -1 });
 
-        res.status(200).json({
-            requests: requests
-        });
+        return res.status(200).json({ requests });
 
     } catch (error) {
+        console.error("Buyer requests fetch error:", error.message);
 
-        console.error(
-            "Buyer requests fetch error:",
-            error.message
-        );
-
-        res.status(500).json({
+        return res.status(500).json({
             message: "Unable to fetch your requests."
         });
     }
 });
-// GET BUY REQUESTS FOR CURRENT SELLER
+
+// GET REQUESTS FOR CURRENT SELLER
 router.get("/seller-requests", authMiddleware, async (req, res) => {
     try {
         const requests = await BuyRequest.find({
             sellerId: req.userId
-        }).sort({
-            createdAt: -1
-        });
+        }).sort({ createdAt: -1 });
 
-        res.status(200).json({
-            requests: requests
-        });
+        return res.status(200).json({ requests });
 
     } catch (error) {
-        console.error(
-            "Seller requests fetch error:",
-            error.message
-        );
+        console.error("Seller requests fetch error:", error.message);
 
-        res.status(500).json({
+        return res.status(500).json({
             message: "Unable to fetch seller requests."
         });
     }
 });
-// UPDATE BUY REQUEST STATUS
+
+// SELLER ACCEPTS OR REJECTS A REQUEST
 router.patch("/:requestId/status", authMiddleware, async (req, res) => {
     try {
         const { status } = req.body;
 
-        // Only these two actions are allowed for sellers
         if (status !== "accepted" && status !== "rejected") {
             return res.status(400).json({
                 message: "Invalid request status."
             });
         }
 
-        // Find request
-        const request = await BuyRequest.findById(
-            req.params.requestId
-        );
+        const request = await BuyRequest.findById(req.params.requestId);
 
         if (!request) {
             return res.status(404).json({
@@ -150,46 +141,147 @@ router.patch("/:requestId/status", authMiddleware, async (req, res) => {
             });
         }
 
-        // Make sure the logged-in seller owns this request
-        if (
-            request.sellerId.toString() !==
-            req.userId.toString()
-        ) {
+        if (request.sellerId.toString() !== req.userId.toString()) {
             return res.status(403).json({
                 message: "You are not authorized to update this request."
             });
         }
 
-        // Only pending requests can be changed
         if (request.status !== "pending") {
             return res.status(400).json({
                 message: "This request has already been processed."
             });
         }
 
-        // Update status
-        request.status = status;
+        const product = await Product.findById(request.productId);
 
-        await request.save();
+        if (!product || product.status !== "published") {
+            return res.status(400).json({
+                message: "This product is no longer available."
+            });
+        }
 
-        res.status(200).json({
-            message:
-                status === "accepted"
-                    ? "Buy request accepted successfully!"
-                    : "Buy request rejected successfully!",
-            request: request
+        if (status === "accepted") {
+            product.status = "in_process";
+            await product.save();
+
+            request.status = "accepted";
+            await request.save();
+
+            await createNotification({
+                userId: request.buyerId,
+                title: "Buy request accepted",
+                message: "Your request for " + request.productName + " has been accepted.",
+                type: "request_accepted",
+                relatedRequestId: request._id
+            });
+
+            const otherRequests = await BuyRequest.find({
+                _id: { $ne: request._id },
+                productId: product._id,
+                status: "pending"
+            });
+
+            for (const otherRequest of otherRequests) {
+                otherRequest.status = "rejected";
+                await otherRequest.save();
+
+                await createNotification({
+                    userId: otherRequest.buyerId,
+                    title: "Buy request not accepted",
+                    message: "Your request for " + otherRequest.productName +
+                        " was rejected because another buyer's request was accepted.",
+                    type: "request_rejected",
+                    relatedRequestId: otherRequest._id
+                });
+            }
+
+        } else {
+            request.status = "rejected";
+            await request.save();
+
+            await createNotification({
+                userId: request.buyerId,
+                title: "Buy request rejected",
+                message: "Your request for " + request.productName + " has been rejected.",
+                type: "request_rejected",
+                relatedRequestId: request._id
+            });
+        }
+
+        return res.status(200).json({
+            message: status === "accepted"
+                ? "Request accepted. Product is now in process."
+                : "Buy request rejected successfully!",
+            request
         });
 
     } catch (error) {
+        console.error("Buy request status update error:", error.message);
 
-        console.error(
-            "Buy request status update error:",
-            error.message
-        );
-
-        res.status(500).json({
+        return res.status(500).json({
             message: "Unable to update buy request."
         });
     }
 });
+
+// BUYER CONFIRMS RECEIPT
+router.patch("/:requestId/confirm-received", authMiddleware, async (req, res) => {
+    try {
+        const request = await BuyRequest.findById(req.params.requestId);
+
+        if (!request) {
+            return res.status(404).json({
+                message: "Buy request not found."
+            });
+        }
+
+        if (request.buyerId.toString() !== req.userId.toString()) {
+            return res.status(403).json({
+                message: "Only the buyer can confirm receipt."
+            });
+        }
+
+        if (request.status !== "accepted") {
+            return res.status(400).json({
+                message: "Only accepted requests can be marked as received."
+            });
+        }
+
+        const product = await Product.findById(request.productId);
+
+        if (!product || product.status !== "in_process") {
+            return res.status(400).json({
+                message: "This product is not currently in process."
+            });
+        }
+
+        product.status = "sold";
+        await product.save();
+
+        request.status = "completed";
+        await request.save();
+
+        await createNotification({
+            userId: request.sellerId,
+            title: "Transaction completed",
+            message: request.buyerName + " confirmed receiving " + request.productName + ".",
+            type: "request_completed",
+            relatedRequestId: request._id
+        });
+
+        return res.status(200).json({
+            message: "Receipt confirmed. Transaction completed!",
+            request
+        });
+
+    } catch (error) {
+        console.error("Receipt confirmation error:", error.message);
+
+        return res.status(500).json({
+            message: "Unable to confirm receipt."
+        });
+    }
+});
+
 module.exports = router;
