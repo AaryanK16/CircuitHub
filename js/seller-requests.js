@@ -291,10 +291,20 @@ async function updateRequestStatus(
         );
     }
 }
-
-
 /* =========================================
    INITIALIZE
 ========================================= */
 
-loadSellerRequests();
+document.addEventListener("DOMContentLoaded", async function () {
+    await loadSellerRequests();
+
+    // Refresh incoming request badge if available
+    if (typeof window.updateIncomingRequestBadge === "function") {
+        window.updateIncomingRequestBadge();
+    }
+
+    // Refresh notification badge if available
+    if (typeof window.updateNotificationBadge === "function") {
+        window.updateNotificationBadge();
+    }
+});

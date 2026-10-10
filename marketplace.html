@@ -59,13 +59,22 @@
             </a>
 
 
+            
             <a
                 href="notifications.html"
                 class="nav-item"
+                id="notificationsNav"
             >
                 <i data-lucide="bell"></i>
                 <span>Notifications</span>
+                <span
+                id="notificationBadge"
+                class="notification-badge"
+                style="display: none;"
+                aria-label="Unread notifications"
+                >0</span>
             </a>
+
 
 
             <a
@@ -124,27 +133,23 @@
             </div>
 
 
-            <a
-                href="profile.html"
-                class="profile-shortcut"
-                aria-label="Open profile"
-            >
+            
+<a
+    href="profile.html"
+    class="profile-shortcut"
+    aria-label="Open profile"
+>
+    <div class="profile-avatar">
+        <i data-lucide="user-round"></i>
+    </div>
 
-                <div class="profile-avatar">
-                    <i data-lucide="user-round"></i>
-                </div>
+    <div class="profile-name">
+        <strong id="profileDisplayName">User name</strong>
+        <span>Verified Student</span>
+    </div>
+</a>
+</header>
 
-                <div class="profile-name">
-
-                    <strong>User name</strong>
-
-                    <span>Verified Student</span>
-
-                </div>
-
-            </a>
-
-        </header>
 
 
         <!-- =========================
@@ -348,34 +353,38 @@
             </a>
 
 
-            <!-- INCOMING REQUESTS -->
+        
+<!-- INCOMING REQUESTS -->
 
-            <a
-                href="seller-requests.html"
-                class="request-card"
-            >
+<a
+    href="seller-requests.html"
+    class="request-card"
+    id="incomingRequestsNav"
+>
+    <div class="request-icon">
+        <i data-lucide="inbox"></i>
+    </div>
 
-                <div class="request-icon">
-                    <i data-lucide="inbox"></i>
-                </div>
+    <div class="request-content">
+        <h3>
+            Incoming Requests
+            <span
+                id="incomingRequestBadge"
+                class="notification-badge"
+                style="display: none;"
+                aria-label="Pending incoming requests"
+            >0</span>
+        </h3>
 
-                <div class="request-content">
+        <p>
+            View and manage requests from buyers.
+        </p>
+    </div>
 
-                    <h3>
-                        Incoming Requests
-                    </h3>
-
-                    <p>
-                        View and manage requests from buyers.
-                    </p>
-
-                </div>
-
-                <div class="request-arrow">
-                    <i data-lucide="arrow-right"></i>
-                </div>
-
-            </a>
+    <div class="request-arrow">
+        <i data-lucide="arrow-right"></i>
+    </div>
+</a>
 
         </section>
 

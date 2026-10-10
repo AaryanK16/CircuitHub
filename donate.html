@@ -1,408 +1,380 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8fafc">
+    <meta name="description" content="CircuitHub Donate — give unused electronic components a second life. Our donation platform is coming soon.">
 
-    <title>Donate Components - CircuitHub</title>
+    <title>Donate Components | CircuitHub</title>
 
+    <link rel="stylesheet" href="css/marketplace.css">
     <link rel="stylesheet" href="css/donate.css">
+
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="js/config.js" defer></script>
+    <script src="js/donate.js" defer></script>
 </head>
 
-<body>
-
-    <!-- Header -->
-    <header class="page-header">
-
-        <a href="marketplace.html" class="back-button">
-            <span>←</span>
-        </a>
-
-        <div class="header-text">
-            <h1>Donate Components</h1>
-            <p>
-                Help your college community by giving<br>
-                unused electronic components a second life.
-            </p>
-        </div>
-
-        <div class="cart-icon">
-            🛒
-            <span class="cart-count">2</span>
-        </div>
-
-    </header>
-
-
-    <main class="donate-container">
-
-        <!-- Donate To -->
-        <section class="section">
-
-            <h2>Donate To</h2>
-
-            <div class="destination-container">
-
-                <!-- College Lab -->
-                <div class="destination-card selected"
-                     onclick="selectDestination(this, 'lab')">
-
-                    <div class="destination-icon lab-icon">
-                        🏫
-                    </div>
-
-                    <div class="radio selected-radio">
-                        ✓
-                    </div>
-
-                    <h3>JSPM Electronics Lab</h3>
-
-                    <p>
-                        Donate directly to the college
-                        laboratory for student projects.
-                    </p>
-
-                </div>
-
-
-                <!-- CircuitHub Admin -->
-                <div class="destination-card"
-                     onclick="selectDestination(this, 'admin')">
-
-                    <div class="destination-icon admin-icon">
-                        👤
-                    </div>
-
-                    <div class="radio">
-                    </div>
-
-                    <h3>CircuitHub Admin</h3>
-
-                    <p>
-                        Admin collects, verifies, and
-                        redistributes donated components
-                        to students in need.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- Upload Component -->
-        <section class="section">
-
-            <h2>Upload Component</h2>
-
-            <label class="upload-box" for="componentImages">
-
-                <div class="camera-icon">
-                    📷
-                </div>
-
-                <strong>Upload Component Photos</strong>
-
-                <span>Upload up to 5 images</span>
-
-                <input
-                    type="file"
-                    id="componentImages"
-                    accept="image/*"
-                    multiple
-                    hidden
-                >
-
-            </label>
-
-            <!-- Image Preview -->
-            <div id="imagePreview" class="image-preview"></div>
-
-        </section>
-
-
-        <!-- Component Details -->
-        <section class="section">
-
-            <h2>Component Details</h2>
-
-            <!-- Component Name -->
-            <div class="input-box">
-
-                <span class="input-icon">▣</span>
-
-                <input
-                    type="text"
-                    id="componentName"
-                    placeholder="Component Name"
-                >
-
-            </div>
-
-
-            <!-- Category -->
-            <div class="input-box select-box">
-
-                <span class="input-icon">▦</span>
-
-                <select id="category">
-
-                    <option value="" selected disabled>
-                        Category
-                    </option>
-
-                    <option value="Microcontroller">
-                        Microcontroller
-                    </option>
-
-                    <option value="Sensors">
-                        Sensors
-                    </option>
-
-                    <option value="Arduino">
-                        Arduino
-                    </option>
-
-                    <option value="Raspberry Pi">
-                        Raspberry Pi
-                    </option>
-
-                    <option value="Components">
-                        Components
-                    </option>
-
-                    <option value="Modules">
-                        Modules
-                    </option>
-
-                    <option value="Other">
-                        Other
-                    </option>
-
-                </select>
-
-                <span class="dropdown-arrow">⌄</span>
-
-            </div>
-
-
-            <!-- Condition -->
-            <div class="input-box select-box">
-
-                <span class="input-icon">♢</span>
-
-                <select id="condition">
-
-                    <option value="" selected disabled>
-                        Condition
-                    </option>
-
-                    <option value="New">
-                        New
-                    </option>
-
-                    <option value="Like New">
-                        Like New
-                    </option>
-
-                    <option value="Good">
-                        Good
-                    </option>
-
-                    <option value="Used">
-                        Used
-                    </option>
-
-                </select>
-
-                <span class="dropdown-arrow">⌄</span>
-
-            </div>
-
-
-            <!-- Quantity -->
-            <div class="input-box">
-
-                <span class="input-icon">◇</span>
-
-                <input
-                    type="number"
-                    id="quantity"
-                    placeholder="Quantity"
-                    min="1"
-                >
-
-                <span class="unit-text">pcs</span>
-
-            </div>
-
-
-            <!-- Description -->
-            <div class="description-box">
-
-                <span class="input-icon">▤</span>
-
-                <textarea
-                    id="description"
-                    maxlength="200"
-                    placeholder="Short Description"
-                ></textarea>
-
-                <span id="characterCount" class="character-count">
-                    0/200
+<body class="donate-page">
+
+    <div class="donate-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="donate-sidebar">
+            <a href="marketplace.html" class="donate-brand">
+                <span class="donate-brand-icon">
+                    <i data-lucide="circuit-board"></i>
                 </span>
+                <span>CircuitHub</span>
+            </a>
 
+            <div class="sidebar-section-label">WORKSPACE</div>
+
+            <nav class="donate-navigation">
+                <a href="marketplace.html" class="donate-nav-item">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Marketplace</span>
+                </a>
+
+                <a href="buy.html" class="donate-nav-item">
+                    <i data-lucide="shopping-bag"></i>
+                    <span>Browse Components</span>
+                </a>
+
+                <a href="sell.html" class="donate-nav-item">
+                    <i data-lucide="package-plus"></i>
+                    <span>Sell Components</span>
+                </a>
+
+                <a href="donate.html" class="donate-nav-item active"
+                   aria-current="page">
+                    <i data-lucide="heart-handshake"></i>
+                    <span>Donate Components</span>
+                    <span class="nav-coming-soon">Soon</span>
+                </a>
+
+                <a href="seller-requests.html" class="donate-nav-item">
+                    <i data-lucide="inbox"></i>
+                    <span>Incoming Requests</span>
+                </a>
+
+                <a href="notifications.html" class="donate-nav-item">
+                    <i data-lucide="bell"></i>
+                    <span>Notifications</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-note-icon">
+                    <i data-lucide="leaf"></i>
+                </div>
+                <strong>Build sustainably.</strong>
+                <p>Reuse more components. Create more possibilities.</p>
             </div>
+        </aside>
 
-        </section>
+        <!-- MAIN CONTENT -->
+        <main class="donate-main">
 
+            <header class="donate-header">
+                <div>
+                    <p class="eyebrow">CIRCUITHUB COMMUNITY</p>
+                    <h1>Component Donation</h1>
+                    <p class="header-subtitle">
+                        Share resources. Support innovation.
+                    </p>
+                </div>
 
-        <!-- Donation Only -->
-        <section class="donation-only">
+                <a href="profile.html" class="donate-profile">
+                    <span class="profile-avatar">
+                        <i data-lucide="user-round"></i>
+                    </span>
+                    <span class="profile-details">
+                        <strong id="profileDisplayName">User</strong>
+                        <span>Verified Student</span>
+                    </span>
+                    <i data-lucide="chevron-down" class="profile-chevron"></i>
+                </a>
+            </header>
 
-            <div class="gift-icon">
-                🎁
-            </div>
+            <!-- HERO -->
+            <section class="coming-hero">
 
-            <div>
+                <div class="hero-decoration hero-decoration-one"></div>
+                <div class="hero-decoration hero-decoration-two"></div>
 
-                <h3>Donation Only</h3>
+                <div class="hero-content">
+                    <div class="status-pill">
+                        <span class="status-dot"></span>
+                        A NEW WAY TO GIVE BACK
+                    </div>
 
-                <p>
-                    Price: <strong>₹0</strong>
-                    <span>(Automatically set and cannot be edited.)</span>
+                    <div class="hero-icon-wrap">
+                        <i data-lucide="package-open"></i>
+                        <span class="hero-sparkle">
+                            <i data-lucide="sparkles"></i>
+                        </span>
+                    </div>
+
+                    <h2>
+                        Give Components<br>
+                        <span>a Second Life.</span>
+                    </h2>
+
+                    <p class="hero-description">
+                        Have unused resistors, sensors, boards or other
+                        electronic components? Soon, you will be able to
+                        pass them on to students who can turn them into
+                        something amazing.
+                    </p>
+
+                    <div class="hero-actions">
+                        <span class="coming-soon-label">
+                            <i data-lucide="clock-3"></i>
+                            Coming Soon
+                        </span>
+
+                        <a href="marketplace.html" class="back-link">
+                            Explore Marketplace
+                            <i data-lucide="arrow-up-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-illustration" aria-hidden="true">
+                    <div class="illustration-orbit orbit-one"></div>
+                    <div class="illustration-orbit orbit-two"></div>
+
+                    <div class="component-tile tile-main">
+                        <i data-lucide="cpu"></i>
+                        <span>REUSE</span>
+                    </div>
+
+                    <div class="component-tile tile-resistor">
+                        <i data-lucide="zap"></i>
+                    </div>
+
+                    <div class="component-tile tile-circuit">
+                        <i data-lucide="circuit-board"></i>
+                    </div>
+
+                    <div class="illustration-label label-top">
+                        <i data-lucide="recycle"></i>
+                        Less waste
+                    </div>
+
+                    <div class="illustration-label label-bottom">
+                        <i data-lucide="lightbulb"></i>
+                        More ideas
+                    </div>
+                </div>
+            </section>
+
+            <!-- INTRODUCTION -->
+            <section class="section-heading">
+                <div>
+                    <p class="eyebrow">WHAT WE'RE WORKING ON</p>
+                    <h2>Small components. Big possibilities.</h2>
+                    <p>
+                        We're preparing a simple way for students to share
+                        useful electronics and support each other's projects.
+                    </p>
+                </div>
+            </section>
+
+            <!-- FEATURE CARDS -->
+            <section class="feature-grid">
+
+                <article class="feature-card">
+                    <div class="feature-icon green">
+                        <i data-lucide="package-plus"></i>
+                    </div>
+                    <span class="feature-number">01</span>
+                    <h3>List Components</h3>
+                    <p>
+                        Share details about unused electronic components
+                        you are willing to donate.
+                    </p>
+                    <span class="feature-status">
+                        <span></span> Planned
+                    </span>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon blue">
+                        <i data-lucide="users-round"></i>
+                    </div>
+                    <span class="feature-number">02</span>
+                    <h3>Connect with Students</h3>
+                    <p>
+                        Help fellow students discover reusable components
+                        for their academic and personal projects.
+                    </p>
+                    <span class="feature-status">
+                        <span></span> Planned
+                    </span>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon amber">
+                        <i data-lucide="recycle"></i>
+                    </div>
+                    <span class="feature-number">03</span>
+                    <h3>Encourage Reuse</h3>
+                    <p>
+                        Extend component life, reduce avoidable waste
+                        and make electronics more accessible.
+                    </p>
+                    <span class="feature-status">
+                        <span></span> Planned
+                    </span>
+                </article>
+
+            </section>
+
+            <!-- ROADMAP TABLE -->
+            <section class="roadmap-section">
+
+                <div class="roadmap-heading">
+                    <div>
+                        <p class="eyebrow">OUR PLAN</p>
+                        <h2>Donation roadmap</h2>
+                        <p>
+                            A preview of the experience we're working towards.
+                        </p>
+                    </div>
+
+                    <span class="roadmap-count">
+                        <i data-lucide="list-checks"></i>
+                        4 planned steps
+                    </span>
+                </div>
+
+                <div class="roadmap-table-wrap">
+                    <table class="roadmap-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">FEATURE</th>
+                                <th scope="col">WHAT TO EXPECT</th>
+                                <th scope="col">STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="table-feature">
+                                        <span class="table-icon">
+                                            <i data-lucide="clipboard-list"></i>
+                                        </span>
+                                        <strong>Donation listings</strong>
+                                    </div>
+                                </td>
+                                <td>
+                                    Share component details and condition.
+                                </td>
+                                <td>
+                                    <span class="table-status">
+                                        <span></span> Planned
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="table-feature">
+                                        <span class="table-icon">
+                                            <i data-lucide="search"></i>
+                                        </span>
+                                        <strong>Discover components</strong>
+                                    </div>
+                                </td>
+                                <td>
+                                    Browse components available for donation.
+                                </td>
+                                <td>
+                                    <span class="table-status">
+                                        <span></span> Planned
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="table-feature">
+                                        <span class="table-icon">
+                                            <i data-lucide="handshake"></i>
+                                        </span>
+                                        <strong>Donation coordination</strong>
+                                    </div>
+                                </td>
+                                <td>
+                                    Coordinate with donors and recipients.
+                                </td>
+                                <td>
+                                    <span class="table-status">
+                                        <span></span> Planned
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="table-feature">
+                                        <span class="table-icon">
+                                            <i data-lucide="shield-check"></i>
+                                        </span>
+                                        <strong>Student-friendly experience</strong>
+                                    </div>
+                                </td>
+                                <td>
+                                    Clear information and a straightforward flow.
+                                </td>
+                                <td>
+                                    <span class="table-status">
+                                        <span></span> Planned
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="roadmap-footnote">
+                    <i data-lucide="info"></i>
+                    These are planned features, not currently available services.
                 </p>
+            </section>
 
-            </div>
-
-        </section>
-
-
-        <!-- Pickup Details -->
-        <section class="section">
-
-            <h2>Pickup Details</h2>
-
-
-            <!-- Pickup Location -->
-            <div class="input-box">
-
-                <span class="input-icon location-icon">
-                    ♧
-                </span>
-
-                <input
-                    type="text"
-                    id="pickupLocation"
-                    placeholder="Pickup Location"
-                >
-
-                <button
-                    type="button"
-                    class="location-button"
-                    onclick="useCurrentLocation()"
-                    title="Use current location"
-                >
-                    ◎
-                </button>
-
-            </div>
-
-
-            <!-- Pickup Date -->
-            <div class="input-box">
-
-                <span class="input-icon">
-                    ▣
-                </span>
-
-                <input
-                    type="date"
-                    id="pickupDate"
-                    placeholder="Preferred Pickup Date"
-                >
-
-            </div>
-
-        </section>
-
-
-        <!-- Your Donation Helps -->
-        <section class="help-card">
-
-            <div class="help-title">
-
-                <div class="help-icon">
-                    🌱
+            <!-- FOOTER CTA -->
+            <section class="donate-footer-card">
+                <div class="footer-heart-icon">
+                    <i data-lucide="heart-handshake"></i>
                 </div>
 
-                <h3>Your Donation Helps</h3>
-
-            </div>
-
-
-            <div class="help-items">
-
-                <div class="help-item">
-
-                    <span>👥</span>
-
+                <div class="footer-copy">
+                    <h2>Innovation grows when we share.</h2>
                     <p>
-                        Supports junior<br>
-                        students
+                        Until donations are available, explore the marketplace
+                        and discover components for your next project.
                     </p>
-
                 </div>
 
+                <a href="marketplace.html" class="footer-button">
+                    Back to Marketplace
+                    <i data-lucide="arrow-right"></i>
+                </a>
+            </section>
 
-                <div class="help-item">
+            <footer class="donate-page-footer">
+                <span>© <span id="currentYear"></span> CircuitHub</span>
+                <span>Built for students. Designed for reuse.</span>
+            </footer>
 
-                    <span>♻</span>
-
-                    <p>
-                        Reduces<br>
-                        electronic waste
-                    </p>
-
-                </div>
-
-
-                <div class="help-item">
-
-                    <span>🛠</span>
-
-                    <p>
-                        Strengthens<br>
-                        the Electronics Lab
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- Donate Button -->
-        <button
-            type="button"
-            class="donate-button"
-            onclick="submitDonation()"
-        >
-
-            <span>Donate Now</span>
-
-            <span class="arrow">→</span>
-
-        </button>
-
-    </main>
-
-
-    <script src="js/donate.js"></script>
+        </main>
+    </div>
 
 </body>
-
 </html>

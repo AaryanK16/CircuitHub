@@ -52,6 +52,52 @@ body > h1 {
     letter-spacing: -0.5px;
 }
 
+/* =========================
+   BACK BUTTON
+   Matches Buy & Help pages
+   ========================= */
+
+.back-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 68px;
+    height: 68px;
+    margin: 42px 0 0 35px;
+
+    border: 1px solid #dce2ed;
+    border-radius: 15px;
+    background: #ffffff;
+
+    color: #102b78;
+    text-decoration: none;
+    font-size: 38px;
+
+    box-shadow: 0 3px 10px rgba(20, 50, 100, 0.08);
+    z-index: 5;
+    transition: background 0.2s ease;
+}
+
+.back-button:hover {
+    background: #f5f8ff;
+}
+
+.back-button span {
+    position: relative;
+    top: -2px;
+}
+
+@media (max-width: 700px) {
+    .back-button {
+        width: 58px;
+        height: 58px;
+        margin: 25px 0 0 25px;
+        font-size: 32px;
+    }
+}
+
 
 /* =========================================================
    IMAGE
@@ -715,5 +761,62 @@ body::after {
         font-size: 23px;
 
         margin-right: 10px;
+    }
+}
+
+/* FIX: Prevent Google Form button styles affecting the back button */
+
+body > a.back-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 68px;
+    height: 68px;
+
+    margin: 42px 0 0 35px;
+    padding: 0;
+
+    background: #ffffff !important;
+    color: #102b78 !important;
+
+    border: 1px solid #dce2ed;
+    border-radius: 15px !important;
+
+    text-align: center;
+    text-decoration: none !important;
+    font-size: 38px;
+    font-weight: 400;
+    letter-spacing: normal;
+
+    box-shadow: 0 3px 10px rgba(20, 50, 100, 0.08);
+    transform: none;
+    transition: background 0.2s ease;
+}
+
+/* Remove the unwanted external-link arrow */
+body > a.back-button::before {
+    content: none !important;
+    display: none !important;
+}
+
+body > a.back-button:hover {
+    background: #f5f8ff !important;
+    transform: none;
+    box-shadow: 0 3px 10px rgba(20, 50, 100, 0.08);
+}
+
+body > a.back-button span {
+    position: relative;
+    top: -2px;
+}
+
+@media (max-width: 700px) {
+    body > a.back-button {
+        width: 58px;
+        height: 58px;
+        margin: 25px 0 0 25px;
+        padding: 0;
+        font-size: 32px;
     }
 }
