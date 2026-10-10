@@ -12,13 +12,11 @@ if (!token) {
     window.location.href = "login.html";
 }
 
-
 /* =========================================
    REQUEST DATA
 ========================================= */
 
 let requests = [];
-
 
 /* =========================================
    DOM ELEMENTS
@@ -35,7 +33,6 @@ const searchInput =
 
 const statusFilter =
     document.getElementById("statusFilter");
-
 
 /* =========================================
    STATUS HELPERS
@@ -56,7 +53,6 @@ function getStatusLabel(status) {
 function getStatusClass(status) {
     return `status-${status}`;
 }
-
 
 /* =========================================
    LOAD REQUESTS FROM BACKEND
@@ -102,7 +98,6 @@ async function loadRequests() {
     }
 }
 
-
 /* =========================================
    DISPLAY REQUESTS
 ========================================= */
@@ -145,6 +140,7 @@ function displayRequests(requestList) {
 
         const canCancel = request.status === "pending";
         const canConfirmReceipt = request.status === "accepted";
+        const canContact = ["accepted", "completed"].includes(request.status);
 
         card.innerHTML = `
             <div class="component-icon">
@@ -190,7 +186,7 @@ function displayRequests(requestList) {
                     type="button"
                     class="action-button view-button"
                     data-action="view"
-                    data-id="${request._id}"
+                    data-id="${escapeHTML(request._id)}"
                 >
                     View
                 </button>
@@ -202,7 +198,7 @@ function displayRequests(requestList) {
                                 type="button"
                                 class="action-button cancel-button"
                                 data-action="cancel"
-                                data-id="${request._id}"
+                                data-id="${escapeHTML(request._id)}"
                             >
                                 Cancel
                             </button>
@@ -217,9 +213,24 @@ function displayRequests(requestList) {
                                 type="button"
                                 class="action-button receive-button"
                                 data-action="received"
-                                data-id="${request._id}"
+                                data-id="${escapeHTML(request._id)}"
                             >
                                 Mark as Received
+                            </button>
+                        `
+                        : ""
+                }
+
+                ${
+                    canContact
+                        ? `
+                            <button
+                                type="button"
+                                class="action-button view-button"
+                                data-action="contact"
+                                data-id="${escapeHTML(request._id)}"
+                            >
+                                Contact Seller
                             </button>
                         `
                         : ""
@@ -234,7 +245,6 @@ function displayRequests(requestList) {
         lucide.createIcons();
     }
 }
-
 
 /* =========================================
    BASIC HTML ESCAPING
@@ -253,7 +263,6 @@ function escapeHTML(value) {
         return entities[character];
     });
 }
-
 
 /* =========================================
    FILTER REQUESTS
@@ -280,7 +289,6 @@ function filterRequests() {
 
     displayRequests(filteredRequests);
 }
-
 
 /* =========================================
    VIEW REQUEST
@@ -315,6 +323,58 @@ function viewRequest(requestId) {
     );
 }
 
+/* =========================================
+   CONTACT SELLER
+========================================= */
+
+async function contactSeller(requestId) {
+    const request = requests.find(function (item) {
+        return item._id === requestId;
+    });
+
+    if (!request || !["accepted", "completed"].includes(request.status)) {
+        alert("Contact details are available only after acceptance.");
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `${API_URL}/api/buy-requests/${encodeURIComponent(requestId)}/contact-details`,
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(data.message || "Unable to load contact details.");
+            return;
+        }
+
+        const contact = data.contact;
+
+        if (!contact) {
+            alert("Contact information is unavailable.");
+            return;
+        }
+
+        alert(
+            "Seller Contact Details\n\n" +
+            "Name: " + (contact.fullName || "Not available") +
+            "\nCollege Email: " + (contact.email || "Not available") +
+            "\nPhone: " + (contact.phone || "Not available") +
+            "\nCollege ID: " + (contact.collegeId || "Not available")
+        );
+
+    } catch (error) {
+        console.error("Contact seller error:", error);
+        alert("Unable to connect to the server. Please try again.");
+    }
+}
 
 /* =========================================
    CANCEL REQUEST
@@ -340,7 +400,6 @@ async function cancelRequest(requestId) {
     alert("Request cancellation will be available soon.");
 }
 
-
 /* =========================================
    CONFIRM PRODUCT RECEIPT
 ========================================= */
@@ -365,7 +424,7 @@ async function confirmReceipt(requestId) {
 
     try {
         const response = await fetch(
-            `${API_URL}/api/buy-requests/${requestId}/confirm-received`,
+            `${API_URL}/api/buy-requests/${encodeURIComponent(requestId)}/confirm-received`,
             {
                 method: "PATCH",
                 headers: {
@@ -394,7 +453,6 @@ async function confirmReceipt(requestId) {
     }
 }
 
-
 /* =========================================
    BUTTON EVENTS
 ========================================= */
@@ -420,8 +478,11 @@ requestsContainer.addEventListener("click", function (event) {
     if (action === "received") {
         confirmReceipt(requestId);
     }
-});
 
+    if (action === "contact") {
+        contactSeller(requestId);
+    }
+});
 
 /* =========================================
    SEARCH + FILTER
@@ -429,7 +490,6 @@ requestsContainer.addEventListener("click", function (event) {
 
 searchInput.addEventListener("input", filterRequests);
 statusFilter.addEventListener("change", filterRequests);
-
 
 /* =========================================
    INITIALIZE

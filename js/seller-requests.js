@@ -1,3 +1,4 @@
+
 "use strict";
 
 /* =========================================
@@ -11,7 +12,6 @@ if (!token) {
     window.location.href = "login.html";
 }
 
-
 /* =========================================
    DOM
 ========================================= */
@@ -19,20 +19,16 @@ if (!token) {
 const requestsContainer =
     document.getElementById("requestsContainer");
 
-
 /* =========================================
    LOAD SELLER REQUESTS
 ========================================= */
 
 async function loadSellerRequests() {
-
     try {
-
         const response = await fetch(
             `${API_URL}/api/buy-requests/seller-requests`,
             {
                 method: "GET",
-
                 headers: {
                     "Authorization": `Bearer ${token}`
                 }
@@ -42,19 +38,16 @@ async function loadSellerRequests() {
         const data = await response.json();
 
         if (!response.ok) {
-
             alert(
                 data.message ||
                 "Unable to load incoming requests."
             );
-
             return;
         }
 
         displayRequests(data.requests || []);
 
     } catch (error) {
-
         console.error(
             "Seller request loading error:",
             error
@@ -69,228 +62,286 @@ async function loadSellerRequests() {
     }
 }
 
-
 /* =========================================
    DISPLAY REQUESTS
 ========================================= */
 
 function displayRequests(requests) {
-
     requestsContainer.innerHTML = "";
 
     if (requests.length === 0) {
-
         requestsContainer.innerHTML = `
             <div class="empty">
                 <h2>No incoming requests</h2>
-
                 <p>
                     Purchase requests from students
                     will appear here.
                 </p>
             </div>
         `;
-
         return;
     }
 
-
     requests.forEach(function (request) {
-
-        const card =
-            document.createElement("article");
-
+        const card = document.createElement("article");
         card.className = "request-card";
 
+        const requestedDate = request.createdAt
+            ? new Date(request.createdAt).toLocaleDateString(
+                "en-IN",
+                {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric"
+                }
+            )
+            : "Date unavailable";
 
-        const requestedDate =
-            request.createdAt
-                ? new Date(request.createdAt)
-                    .toLocaleDateString("en-IN", {
-                        day: "numeric",
-                        month: "short",
-                        year: "numeric"
-                    })
-                : "Date unavailable";
+        const isPending = request.status === "pending";
 
-
-        const isPending =
-            request.status === "pending";
-
+        const canContact = [
+            "accepted",
+            "completed"
+        ].includes(request.status);
 
         card.innerHTML = `
-
             <div class="request-top">
-
                 <div>
-
                     <div class="product-name">
-                        ${request.productName}
+                        ${escapeHTML(request.productName)}
                     </div>
 
                     <div class="buyer-info">
-
                         <strong>Buyer:</strong>
-                        ${request.buyerName}
-
-                        <br>
-
-                        <strong>Email:</strong>
-                        ${request.buyerEmail}
+                        ${escapeHTML(request.buyerName)}
 
                         <br>
 
                         <strong>Requested:</strong>
                         ${requestedDate}
-
                     </div>
-
                 </div>
 
-
-                <span
-                    class="status status-${request.status}"
-                >
-                    ${request.status}
+                <span class="status status-${escapeHTML(request.status)}">
+                    ${escapeHTML(request.status)}
                 </span>
-
             </div>
-
 
             <div class="message">
-
                 <strong>Message:</strong>
-
                 <br>
-
                 ${
-                    request.message ||
-                    "No message provided."
+                    request.message
+                        ? escapeHTML(request.message)
+                        : "No message provided."
                 }
-
             </div>
-
 
             ${
                 isPending
                     ? `
                         <div class="actions">
-
                             <button
+                                type="button"
                                 class="accept-button"
-                                onclick="updateRequestStatus(
-                                    '${request._id}',
-                                    'accepted'
-                                )"
+                                data-action="accept"
+                                data-id="${escapeHTML(request._id)}"
                             >
                                 Accept
                             </button>
 
                             <button
+                                type="button"
                                 class="reject-button"
-                                onclick="updateRequestStatus(
-                                    '${request._id}',
-                                    'rejected'
-                                )"
+                                data-action="reject"
+                                data-id="${escapeHTML(request._id)}"
                             >
                                 Reject
                             </button>
-
                         </div>
                     `
                     : ""
             }
 
+            ${
+                canContact
+                    ? `
+                        <div class="actions">
+                            <button
+                                type="button"
+                                class="accept-button"
+                                data-action="contact"
+                                data-id="${escapeHTML(request._id)}"
+                            >
+                                Contact Buyer
+                            </button>
+                        </div>
+                    `
+                    : ""
+            }
         `;
 
-
         requestsContainer.appendChild(card);
-
     });
 }
 
+/* =========================================
+   BASIC HTML ESCAPING
+========================================= */
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function (character) {
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        };
+
+        return entities[character];
+    });
+}
 
 /* =========================================
    ACCEPT / REJECT REQUEST
 ========================================= */
 
-async function updateRequestStatus(
-    requestId,
-    status
-) {
+async function updateRequestStatus(requestId, status) {
+    const action = status === "accepted" ? "accept" : "reject";
 
-    const action =
-        status === "accepted"
-            ? "accept"
-            : "reject";
-
-
-    const confirmed =
-        confirm(
-            `Are you sure you want to ${action} this request?`
-        );
-
+    const confirmed = confirm(
+        `Are you sure you want to ${action} this request?`
+    );
 
     if (!confirmed) {
         return;
     }
 
-
     try {
-
         const response = await fetch(
-            `${API_URL}/api/buy-requests/${requestId}/status`,
+            `${API_URL}/api/buy-requests/${encodeURIComponent(requestId)}/status`,
             {
                 method: "PATCH",
-
                 headers: {
                     "Content-Type": "application/json",
-
-                    "Authorization":
-                        `Bearer ${token}`
+                    "Authorization": `Bearer ${token}`
                 },
-
-                body: JSON.stringify({
-                    status: status
-                })
+                body: JSON.stringify({ status })
             }
         );
 
-
-        const data =
-            await response.json();
-
+        const data = await response.json();
 
         if (!response.ok) {
-
             alert(
                 data.message ||
                 "Unable to update request."
             );
-
             return;
         }
 
-
         alert(data.message);
 
+        // Reload requests after updating.
+        await loadSellerRequests();
 
-        // Reload requests after updating
-        loadSellerRequests();
+        // Refresh badges if these functions are available.
+        if (typeof window.updateIncomingRequestBadge === "function") {
+            window.updateIncomingRequestBadge();
+        }
 
+        if (typeof window.updateNotificationBadge === "function") {
+            window.updateNotificationBadge();
+        }
 
     } catch (error) {
-
         console.error(
             "Request status update error:",
             error
         );
 
+        alert("Unable to connect to CircuitHub server.");
+    }
+}
+
+/* =========================================
+   CONTACT BUYER
+========================================= */
+
+async function contactBuyer(requestId) {
+    try {
+        const response = await fetch(
+            `${API_URL}/api/buy-requests/${encodeURIComponent(requestId)}/contact-details`,
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(
+                data.message ||
+                "Unable to load contact details."
+            );
+            return;
+        }
+
+        const contact = data.contact;
+
+        if (!contact) {
+            alert("Contact information is unavailable.");
+            return;
+        }
+
         alert(
-            "Unable to connect to CircuitHub server."
+            "Buyer Contact Details\n\n" +
+            "Name: " + (contact.fullName || "Not available") +
+            "\nCollege Email: " + (contact.email || "Not available") +
+            "\nPhone: " + (contact.phone || "Not available") +
+            "\nCollege ID: " + (contact.collegeId || "Not available")
+        );
+
+    } catch (error) {
+        console.error("Contact buyer error:", error);
+
+        alert(
+            "Unable to connect to the server. Please try again."
         );
     }
 }
+
+/* =========================================
+   BUTTON EVENTS
+========================================= */
+
+requestsContainer.addEventListener("click", function (event) {
+    const button = event.target.closest("button[data-action]");
+
+    if (!button) {
+        return;
+    }
+
+    const requestId = button.dataset.id;
+    const action = button.dataset.action;
+
+    if (action === "accept") {
+        updateRequestStatus(requestId, "accepted");
+    }
+
+    if (action === "reject") {
+        updateRequestStatus(requestId, "rejected");
+    }
+
+    if (action === "contact") {
+        contactBuyer(requestId);
+    }
+});
+
 /* =========================================
    INITIALIZE
 ========================================= */
@@ -298,12 +349,10 @@ async function updateRequestStatus(
 document.addEventListener("DOMContentLoaded", async function () {
     await loadSellerRequests();
 
-    // Refresh incoming request badge if available
     if (typeof window.updateIncomingRequestBadge === "function") {
         window.updateIncomingRequestBadge();
     }
 
-    // Refresh notification badge if available
     if (typeof window.updateNotificationBadge === "function") {
         window.updateNotificationBadge();
     }

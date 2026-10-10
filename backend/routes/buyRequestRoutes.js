@@ -108,8 +108,10 @@ router.get("/my-requests", authMiddleware, async (req, res) => {
 router.get("/seller-requests", authMiddleware, async (req, res) => {
     try {
         const requests = await BuyRequest.find({
-            sellerId: req.userId
-        }).sort({ createdAt: -1 });
+    sellerId: req.userId
+})
+    .select("-buyerEmail")
+    .sort({ createdAt: -1 });
 
         return res.status(200).json({ requests });
 
@@ -221,6 +223,64 @@ router.patch("/:requestId/status", authMiddleware, async (req, res) => {
 
         return res.status(500).json({
             message: "Unable to update buy request."
+        });
+    }
+});
+
+ // GET CONTACT DETAILS FOR AN ACCEPTED OR COMPLETED REQUEST
+router.get("/:requestId/contact-details", authMiddleware, async (req, res) => {
+    try {
+        const request = await BuyRequest.findById(req.params.requestId);
+
+        if (!request) {
+            return res.status(404).json({
+                message: "Buy request not found."
+            });
+        }
+
+        // Only accepted or completed requests may reveal contact details.
+        if (!["accepted", "completed"].includes(request.status)) {
+            return res.status(403).json({
+                message: "Contact details are available only after a request is accepted."
+            });
+        }
+
+        const userId = req.userId.toString();
+        const buyerId = request.buyerId.toString();
+        const sellerId = request.sellerId.toString();
+
+        // Only the buyer or seller involved in this request may access contacts.
+        if (userId !== buyerId && userId !== sellerId) {
+            return res.status(403).json({
+                message: "You are not authorized to view these contact details."
+            });
+        }
+
+        // Return the other participant's details, never the logged-in user's.
+        const otherUserId = userId === buyerId ? sellerId : buyerId;
+        const otherUser = await User.findById(otherUserId)
+            .select("fullName email phone collegeId branch");
+
+        if (!otherUser) {
+            return res.status(404).json({
+                message: "Contact information is unavailable."
+            });
+        }
+
+        return res.status(200).json({
+            contact: {
+                fullName: otherUser.fullName,
+                email: otherUser.email,
+                phone: otherUser.phone,
+                collegeId: otherUser.collegeId,
+                branch: otherUser.branch
+            }
+        });
+    } catch (error) {
+        console.error("Contact details fetch error:", error.message);
+
+        return res.status(500).json({
+            message: "Unable to fetch contact details."
         });
     }
 });
