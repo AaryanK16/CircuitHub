@@ -1,6 +1,6 @@
 
 document.addEventListener("DOMContentLoaded", () => {
-    const API_URL = "http://localhost:5000";
+    const API_URL = "http://circuithub-backend.onrender.com"; // Ensure this matches your backend URL
 
     const notificationList = document.getElementById("notificationList");
     const emptyState = document.getElementById("emptyState");

@@ -116,7 +116,7 @@ async function updateNotificationBadge() {
 
     try {
         const response = await fetch(
-            "http://localhost:5000/api/notifications",
+            "https://circuithub-backend.onrender.com/api/notifications",
             {
                 method: "GET",
                 headers: {
@@ -170,7 +170,7 @@ async function updateIncomingRequestBadge() {
 
     try {
         const response = await fetch(
-            "http://localhost:5000/api/buy-requests/seller-requests",
+            "https://circuithub-backend.onrender.com/api/buy-requests/seller-requests",
             {
                 method: "GET",
                 headers: {

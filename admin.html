@@ -782,7 +782,7 @@
             try {
 
                 const response = await fetch(
-                    "http://localhost:5000/api/admin/pending-users",
+                    "http://https://circuithub-backend.onrender.com/api/admin/pending-users",
                     {
                         headers: {
                             Authorization: "Bearer " + token
@@ -933,7 +933,7 @@
 
                 const response =
                     await fetch(
-                        "http://localhost:5000/api/admin/verify-user/" +
+                        "http://https://circuithub-backend.onrender.com/api/admin/verify-user/" +
                         userId,
                         {
                             method: "PATCH",
@@ -1094,7 +1094,7 @@
 
                         const response =
                             await fetch(
-                                "http://localhost:5000/api/products",
+                                "https://circuithub-backend.onrender.com/api/products",
                                 {
                                     method: "POST",
 
@@ -1206,7 +1206,7 @@
 
                 const response =
                     await fetch(
-                        "http://localhost:5000/api/products",
+                        "https://circuithub-backend.onrender.com/api/products",
                         {
                             headers: {
                                 Authorization:
@@ -1381,7 +1381,7 @@
 
                 const response =
                     await fetch(
-                        "http://localhost:5000/api/products/remove/" +
+                        "https://circuithub-backend.onrender.com/api/products/remove/" +
                         productId,
                         {
                             method: "PATCH",
