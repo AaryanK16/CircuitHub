@@ -1,7 +1,7 @@
 
 const express = require("express");
 const BuyRequest = require("../models/BuyRequest");
-const Product = require("../models/product");
+const Product = require("../models/Product");
 const User = require("../models/User");
 const Notification = require("../models/Notification");
 const authMiddleware = require("../middleware/authMiddleware");
