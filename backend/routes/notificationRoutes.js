@@ -1,7 +1,7 @@
 
 const express = require("express");
 const Notification = require("../models/Notification");
-const authMiddleware = require("../middleware/authMiddleware");
+const authMiddleware = require("../middleware/authmiddleware");
 
 const router = express.Router();
 

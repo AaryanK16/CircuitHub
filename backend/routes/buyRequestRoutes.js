@@ -4,7 +4,7 @@ const BuyRequest = require("../models/BuyRequest");
 const Product = require("../models/Product");
 const User = require("../models/User");
 const Notification = require("../models/Notification");
-const authMiddleware = require("../middleware/authMiddleware");
+const authMiddleware = require("../middleware/authmiddleware");
 
 const router = express.Router();
 
