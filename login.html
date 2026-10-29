@@ -1,144 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f4f7fc">
+    <title>Log in | CircuitHub</title>
 
-    <title>CircuitHub Login</title>
-
-    
-
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="css/login.css">
 </head>
-
 <body>
+    <div class="bg" aria-hidden="true"></div>
 
-    <div class="bg">
+    <main class="page">
 
-        <!-- login page ki background images -->
-        <img src="images/arduino.png" class="arduino">
-        <img src="images/sensor.png" class="sensor">
-        <img src="images/breadboard.png" class="breadboard">
-        <img src="images/servo.png" class="servo">
-
-        <div class="container">
-
-            <!-- Language -->
-            <div class="language">
-                <i class="fa-solid fa-globe"></i>
-                EN
-                <i class="fa-solid fa-angle-down"></i>
+        <section class="brand">
+            <div class="brand-head">
+                <div class="logo" aria-hidden="true"><i class="fa-solid fa-microchip"></i></div>
+                <div>
+                    <h1>Circuit<span>Hub</span></h1>
+                    <p class="tagline">Buy, Sell &amp; Reuse Electronic Components.</p>
+                </div>
             </div>
 
-            <!-- Logo -->
-            <div class="logo-box">
+            <!-- Desktop only: restrained circuit illustration + features -->
+            <svg class="circuit" viewBox="0 0 360 150" fill="none" aria-hidden="true" focusable="false">
+                <g class="lines" stroke="#c3cde3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 40h70l20 20h40M10 75h55l25 25h50M10 110h90l15-15h25"/>
+                    <path d="M230 60h40l20-20h60M230 75h70M230 90h40l20 20h60"/>
+                </g>
+                <rect x="140" y="38" width="90" height="74" rx="14" fill="#fff" stroke="#dbe2f0" stroke-width="2"/>
+                <rect x="160" y="56" width="50" height="38" rx="8" fill="#e8ecf5"/>
+                <g class="nodes" fill="#2563eb">
+                    <circle cx="10" cy="40" r="4"/><circle cx="10" cy="75" r="4"/><circle cx="10" cy="110" r="4"/>
+                    <circle cx="350" cy="40" r="4"/><circle cx="300" cy="75" r="4"/><circle cx="350" cy="110" r="4"/>
+                </g>
+            </svg>
 
-                <div class="logo">
-                    <i class="fa-solid fa-microchip"></i>
+            <ul class="features" aria-label="What you can do on CircuitHub">
+                <li><span class="ico"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></span>
+                    <div><strong>Buy Components</strong><span>Affordable parts from fellow students.</span></div></li>
+                <li><span class="ico"><i class="fa-solid fa-tag" aria-hidden="true"></i></span>
+                    <div><strong>Sell Components</strong><span>List unused parts for student buyers.</span></div></li>
+                <li><span class="ico"><i class="fa-regular fa-heart" aria-hidden="true"></i></span>
+                    <div><strong>Donate Components</strong><span>Give unused parts a second life.</span></div></li>
+            </ul>
+        </section>
+
+        <section class="card" aria-labelledby="login-title">
+            <h2 id="login-title">Welcome back</h2>
+            <p class="subtitle">Log in with your official college credentials.</p>
+
+            <form id="loginForm" novalidate>
+
+                <div class="field">
+                    <label for="collegeId">College ID number</label>
+                    <div class="input-box">
+                        <i class="fa-regular fa-id-card" aria-hidden="true"></i>
+                        <input type="text" id="collegeId" name="collegeId" placeholder="Your college ID"
+                               autocomplete="username" autocapitalize="off" spellcheck="false" required>
+                    </div>
                 </div>
 
-                <h1>Circuit<span>Hub</span></h1>
-
-                <p>Buy • Sell • Exchange Electronic Components</p>
-
-            </div>
-
-            <!-- Features -->
-            <div class="features">
-
-                <div class="feature">
-                    <i class="fa-solid fa-cart-shopping"></i>
-                    <h3>Buy</h3>
-                    <p>Find electronic components at affordable prices.</p>
+                <div class="field">
+                    <label for="collegeEmail">College email</label>
+                    <div class="input-box">
+                        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                        <input type="email" id="collegeEmail" name="collegeEmail" placeholder="you@college.edu"
+                               autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required>
+                    </div>
                 </div>
 
-                <div class="feature">
-                    <i class="fa-solid fa-recycle"></i>
-                    <h3>Sell</h3>
-                    <p>Sell unused components to fellow students.</p>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="input-box">
+                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                        <input type="password" id="password" name="password" placeholder="Your password"
+                               autocomplete="current-password" required>
+                        <button type="button" class="toggle" id="togglePassword"
+                                aria-label="Show password" aria-pressed="false" aria-controls="password">
+                            <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
                 </div>
 
-                <div class="feature">
-                    <i class="fa-solid fa-screwdriver-wrench"></i>
-                    <h3>Build</h3>
-                    <p>Complete innovative projects together.</p>
-                </div>
+                <div id="formMessage" class="message" role="alert" aria-live="polite" hidden></div>
 
-            </div>
-
-            <!-- Login Card -->
-            <div class="login-card">
-
-                <h2>Welcome to <span>CircuitHub</span></h2>
-
-                <p class="subtitle">
-                    College Electronics Marketplace
-                </p>
-
-                <label>College ID Number</label>
-
-                <div class="input-box">
-                    <i class="fa-regular fa-id-card"></i>
-
-                    <input
-                        type="text"
-                        id="collegeId"
-                        placeholder="Enter your College ID Number">
-                </div>
-
-                <label>College Email</label>
-
-                <div class="input-box">
-                    <i class="fa-solid fa-envelope"></i>
-
-                    <input
-                        type="email"
-                        id="collegeEmail"
-                        placeholder="example@college.edu">
-                </div>
-                <div class="form-group">
-              
-<label for="password">Password</label>
-
-<div class="input-box password-box">
-    <i class="fa-solid fa-lock"></i>
-    <input
-        type="password"
-        id="password"
-        placeholder="Enter your password"
-        required
-    >
-</div>
-
-
-                <button class="login-btn" onclick="login()">
-                    Login to CircuitHUB
+                <button type="submit" class="login-btn" id="loginBtn">
+                    <span class="btn-label">Log in to CircuitHub</span>
+                    <span class="spinner" aria-hidden="true"></span>
                 </button>
+            </form>
 
-                <p class="note">
-                    Use your official college credentials only.
-                </p>
+            <p class="note"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                Verified access only. Open to students of this college.</p>
+        </section>
 
-            </div>
+    </main>
 
-            <!-- Security -->
-            <div class="security">
-
-                <i class="fa-solid fa-shield-halved"></i>
-
-                <span>
-                    Verified access only • Only students of this college can access <b>CircuitHub</b>.
-                </span>
-
-            </div>
-
-        </div>
-
-    </div>
     <script src="js/config.js"></script>
     <script src="js/login.js"></script>
 </body>
