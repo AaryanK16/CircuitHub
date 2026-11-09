@@ -89,6 +89,7 @@ function updateProfileDisplayName() {
             "User";
 
         nameElement.textContent = name;
+
     } catch (error) {
         console.error("Unable to load profile name:", error);
         nameElement.textContent = "User";
@@ -136,10 +137,24 @@ async function updateNotificationBadge() {
         if (count > 0) {
             badge.textContent = count > 99 ? "99+" : count;
             badge.style.display = "inline-flex";
-            CircuitHubAnimations.badge(badge);
+
+            // Animate only when count changes
+            if (badge.dataset.count !== String(count)) {
+                if (
+                    window.CircuitHubAnimations &&
+                    typeof CircuitHubAnimations.badge === "function"
+                ) {
+                    CircuitHubAnimations.badge(badge);
+                }
+            }
+
+            badge.dataset.count = String(count);
+
         } else {
             badge.style.display = "none";
+            badge.dataset.count = "0";
         }
+
     } catch (error) {
         console.error(
             "Unable to load notification count:",
@@ -193,10 +208,24 @@ async function updateIncomingRequestBadge() {
                 pendingCount > 99 ? "99+" : pendingCount;
 
             badge.style.display = "inline-flex";
-            CircuitHubAnimations.badge(badge);
+
+            // Animate only when count changes
+            if (badge.dataset.count !== String(pendingCount)) {
+                if (
+                    window.CircuitHubAnimations &&
+                    typeof CircuitHubAnimations.badge === "function"
+                ) {
+                    CircuitHubAnimations.badge(badge);
+                }
+            }
+
+            badge.dataset.count = String(pendingCount);
+
         } else {
             badge.style.display = "none";
+            badge.dataset.count = "0";
         }
+
     } catch (error) {
         console.error(
             "Unable to load incoming request count:",
@@ -207,29 +236,55 @@ async function updateIncomingRequestBadge() {
     }
 }
 
-// Make badge functions available to other scripts.
+// ================================
+// MAKE FUNCTIONS AVAILABLE
+// ================================
+
 window.updateNotificationBadge = updateNotificationBadge;
 window.updateIncomingRequestBadge = updateIncomingRequestBadge;
+
+// ================================
+// REFRESH BOTH BADGES
+// ================================
+
+function refreshBadges() {
+    updateNotificationBadge();
+    updateIncomingRequestBadge();
+}
 
 // ================================
 // INITIALIZE PAGE
 // ================================
 
 document.addEventListener("DOMContentLoaded", function () {
+
     initializeIcons();
+
     setActiveNavigation();
+
     setupSearch();
+
     updateProfileDisplayName();
 
-    // Load both badges immediately.
-    updateNotificationBadge();
-    updateIncomingRequestBadge();
+    // Load badges immediately
+    refreshBadges();
 
-    // Refresh both counts every 30 seconds.
+    // Refresh every 60 seconds
     setInterval(function () {
-    if (document.visibilityState === "visible") {
-        updateNotificationBadge();
-        updateIncomingRequestBadge();
-    }
-}, 60000);
+
+        if (document.visibilityState === "visible") {
+            refreshBadges();
+        }
+
+    }, 60000);
+
+    // Refresh immediately when user returns to the tab
+    document.addEventListener("visibilitychange", function () {
+
+        if (document.visibilityState === "visible") {
+            refreshBadges();
+        }
+
+    });
+
 });
