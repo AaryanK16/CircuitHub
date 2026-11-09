@@ -5,6 +5,26 @@ const authMiddleware = require("../middleware/authmiddleware");
 
 const router = express.Router();
 
+// GET ONLY UNREAD NOTIFICATION COUNT
+router.get("/unread-count", authMiddleware, async (req, res) => {
+    try {
+        const unreadCount = await Notification.countDocuments({
+            userId: req.userId,
+            isRead: false
+        });
+
+        return res.status(200).json({ unreadCount });
+
+    } catch (error) {
+        console.error("Unread count error:", error.message);
+
+        return res.status(500).json({
+            message: "Unable to fetch unread count."
+        });
+    }
+});
+
+
 // GET NOTIFICATIONS FOR THE LOGGED-IN USER
 router.get("/", authMiddleware, async (req, res) => {
     try {

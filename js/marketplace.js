@@ -116,7 +116,7 @@ async function updateNotificationBadge() {
 
     try {
         const response = await fetch(
-            "https://circuithub-backend.onrender.com/api/notifications",
+            "https://circuithub-backend.onrender.com/api/notifications/unread-count",
             {
                 method: "GET",
                 headers: {
@@ -171,7 +171,7 @@ async function updateIncomingRequestBadge() {
 
     try {
         const response = await fetch(
-            "https://circuithub-backend.onrender.com/api/buy-requests/seller-requests",
+            "https://circuithub-backend.onrender.com/api/buy-requests/seller-requests/count",
             {
                 method: "GET",
                 headers: {
@@ -186,14 +186,7 @@ async function updateIncomingRequestBadge() {
         }
 
         const data = await response.json();
-
-        const requests = Array.isArray(data.requests)
-            ? data.requests
-            : [];
-
-        const pendingCount = requests.filter(function (request) {
-            return String(request.status).toLowerCase() === "pending";
-        }).length;
+        const pendingCount = Number(data.pendingCount) || 0;
 
         if (pendingCount > 0) {
             badge.textContent =
@@ -234,7 +227,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Refresh both counts every 30 seconds.
     setInterval(function () {
+    if (document.visibilityState === "visible") {
         updateNotificationBadge();
         updateIncomingRequestBadge();
-    }, 30000);
+    }
+}, 60000);
 });

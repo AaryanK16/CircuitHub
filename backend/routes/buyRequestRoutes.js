@@ -104,6 +104,25 @@ router.get("/my-requests", authMiddleware, async (req, res) => {
     }
 });
 
+// GET ONLY PENDING REQUEST COUNT FOR SELLER
+router.get("/seller-requests/count", authMiddleware, async (req, res) => {
+    try {
+        const pendingCount = await BuyRequest.countDocuments({
+            sellerId: req.userId,
+            status: "pending"
+        });
+
+        return res.status(200).json({ pendingCount });
+
+    } catch (error) {
+        console.error("Pending request count error:", error.message);
+
+        return res.status(500).json({
+            message: "Unable to fetch pending request count."
+        });
+    }
+});
+
 // GET REQUESTS FOR CURRENT SELLER
 router.get("/seller-requests", authMiddleware, async (req, res) => {
     try {
