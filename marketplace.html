@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -15,159 +16,110 @@
     <link rel="stylesheet" href="css/marketplace.css">
 
     <!-- Lucide Icons -->
-    <script
-        src="https://unpkg.com/lucide@latest"
-        defer>
-    </script>
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+
+    <!-- CircuitHub Animations -->
+    <script src="js/animations.js" defer></script>
 
     <!-- Marketplace JavaScript -->
-    <script
-        src="js/marketplace.js"
-        defer>
-    </script>
+    <script src="js/marketplace.js" defer></script>
 </head>
-
 
 <body>
 
-    <!-- =========================
-         SIDEBAR
-    ========================== -->
-
+    <!-- SIDEBAR -->
     <aside class="sidebar">
 
         <div class="sidebar-logo">
-
             <div class="logo-icon">
                 <i data-lucide="cpu"></i>
             </div>
-
             <span>CircuitHub</span>
-
         </div>
-
 
         <nav class="sidebar-nav" aria-label="Main navigation">
 
-            <a
-                href="marketplace.html"
+            <a href="marketplace.html"
                 class="nav-item active"
-                aria-current="page"
-            >
+                aria-current="page">
                 <i data-lucide="house"></i>
                 <span>Home</span>
             </a>
 
-
-            
-            <a
-                href="notifications.html"
+            <a href="notifications.html"
                 class="nav-item"
-                id="notificationsNav"
-            >
+                id="notificationsNav">
                 <i data-lucide="bell"></i>
                 <span>Notifications</span>
                 <span
-                id="notificationBadge"
-                class="notification-badge"
-                style="display: none;"
-                aria-label="Unread notifications"
+                    id="notificationBadge"
+                    class="notification-badge"
+                    style="display: none;"
+                    aria-label="Unread notifications"
                 >0</span>
             </a>
 
-
-
-            <a
-                href="profile.html"
-                class="nav-item"
-            >
+            <a href="profile.html" class="nav-item">
                 <i data-lucide="user-round"></i>
                 <span>Profile</span>
             </a>
 
-
-            <a
-                href="help.html"
-                class="nav-item"
-            >
+            <a href="help.html" class="nav-item">
                 <i data-lucide="circle-help"></i>
                 <span>Help &amp; Support</span>
             </a>
 
-
-            <a
-                href="about.html"
-                class="nav-item"
-            >
+            <a href="about.html" class="nav-item">
                 <i data-lucide="info"></i>
                 <span>About CircuitHub</span>
             </a>
 
         </nav>
-
     </aside>
 
 
-    <!-- =========================
-         MAIN CONTENT
-    ========================== -->
-
+    <!-- MAIN CONTENT -->
     <main class="main-content">
 
-
         <!-- HEADER -->
-
         <header class="top-header">
 
             <div class="welcome-section">
-
-                <h1>
-                    Welcome to CircuitHub 👋
-                </h1>
+                <h1>Welcome to CircuitHub 👋</h1>
 
                 <p>
                     Find, sell and reuse electronic components
                     within your college community.
                 </p>
-
             </div>
 
+            <a
+                href="profile.html"
+                class="profile-shortcut"
+                aria-label="Open profile"
+            >
+                <div class="profile-avatar">
+                    <i data-lucide="user-round"></i>
+                </div>
 
-            
-<a
-    href="profile.html"
-    class="profile-shortcut"
-    aria-label="Open profile"
->
-    <div class="profile-avatar">
-        <i data-lucide="user-round"></i>
-    </div>
+                <div class="profile-name">
+                    <strong id="profileDisplayName">User name</strong>
+                    <span>Verified Student</span>
+                </div>
+            </a>
 
-    <div class="profile-name">
-        <strong id="profileDisplayName">User name</strong>
-        <span>Verified Student</span>
-    </div>
-</a>
-</header>
-
+        </header>
 
 
-        <!-- =========================
-             SEARCH
-        ========================== -->
-
+        <!-- SEARCH -->
         <section
             class="search-section"
             aria-label="Search components"
         >
 
-            <form
-                id="searchForm"
-                class="search-form"
-            >
+            <form id="searchForm" class="search-form">
 
                 <div class="search-box">
-
                     <i data-lucide="search"></i>
 
                     <input
@@ -178,14 +130,9 @@
                         autocomplete="off"
                         aria-label="Search components"
                     >
-
                 </div>
 
-
-                <button
-                    type="submit"
-                    class="search-button"
-                >
+                <button type="submit" class="search-button">
                     Search
                 </button>
 
@@ -194,44 +141,27 @@
         </section>
 
 
-        <!-- =========================
-             MAIN ACTIONS
-        ========================== -->
-
+        <!-- MAIN ACTIONS -->
         <section class="section">
 
             <div class="section-heading">
+                <h2>What would you like to do?</h2>
 
-                <h2>
-                    What would you like to do?
-                </h2>
-
-                <p>
-                    Choose an option to get started.
-                </p>
-
+                <p>Choose an option to get started.</p>
             </div>
-
 
             <div class="action-grid">
 
-
                 <!-- BUY -->
-
-                <a
-                    href="buy.html"
-                    class="action-card"
-                >
+                <a href="buy.html"
+                    class="action-card ch-reveal">
 
                     <div class="action-icon blue-icon">
                         <i data-lucide="shopping-cart"></i>
                     </div>
 
                     <div class="action-content">
-
-                        <h3>
-                            Buy Components
-                        </h3>
+                        <h3>Buy Components</h3>
 
                         <p>
                             Find affordable electronic
@@ -242,28 +172,21 @@
                             Browse Components
                             <i data-lucide="arrow-right"></i>
                         </span>
-
                     </div>
 
                 </a>
 
 
                 <!-- SELL -->
-
-                <a
-                    href="sell.html"
-                    class="action-card"
-                >
+                <a href="sell.html"
+                    class="action-card ch-reveal">
 
                     <div class="action-icon green-icon">
                         <i data-lucide="tag"></i>
                     </div>
 
                     <div class="action-content">
-
-                        <h3>
-                            Sell Components
-                        </h3>
+                        <h3>Sell Components</h3>
 
                         <p>
                             List unused components and
@@ -274,28 +197,21 @@
                             Sell a Component
                             <i data-lucide="arrow-right"></i>
                         </span>
-
                     </div>
 
                 </a>
 
 
                 <!-- DONATE -->
-
-                <a
-                    href="donate.html"
-                    class="action-card"
-                >
+                <a href="donate.html"
+                    class="action-card ch-reveal">
 
                     <div class="action-icon mint-icon">
                         <i data-lucide="heart"></i>
                     </div>
 
                     <div class="action-content">
-
-                        <h3>
-                            Donate Components
-                        </h3>
+                        <h3>Donate Components</h3>
 
                         <p>
                             Give unused components a
@@ -306,42 +222,66 @@
                             Donate Now
                             <i data-lucide="arrow-right"></i>
                         </span>
-
                     </div>
 
                 </a>
 
             </div>
-
         </section>
 
 
-        <!-- =========================
-             REQUESTS
-        ========================== -->
-
+        <!-- REQUESTS -->
         <section class="request-section">
 
-
             <!-- MY REQUESTS -->
-
-            <a
-                href="requests.html"
-                class="request-card"
-            >
+            <a href="requests.html"
+                class="request-card ch-reveal">
 
                 <div class="request-icon">
                     <i data-lucide="package-search"></i>
                 </div>
 
                 <div class="request-content">
-
-                    <h3>
-                        My Requests
-                    </h3>
+                    <h3>My Requests</h3>
 
                     <p>
                         View and track your component requests.
+                    </p>
+                </div>
+
+                <div class="request-arrow">
+                    <i data-lucide="arrow-right"></i>
+                </div>
+
+            </a>
+
+
+            <!-- INCOMING REQUESTS -->
+            <a
+                href="seller-requests.html"
+                class="request-card ch-reveal"
+                id="incomingRequestsNav"
+            >
+
+                <div class="request-icon">
+                    <i data-lucide="inbox"></i>
+                </div>
+
+                <div class="request-content">
+
+                    <h3>
+                        Incoming Requests
+
+                        <span
+                            id="incomingRequestBadge"
+                            class="notification-badge"
+                            style="display: none;"
+                            aria-label="Pending incoming requests"
+                        >0</span>
+                    </h3>
+
+                    <p>
+                        View and manage requests from buyers.
                     </p>
 
                 </div>
@@ -352,47 +292,10 @@
 
             </a>
 
-
-        
-<!-- INCOMING REQUESTS -->
-
-<a
-    href="seller-requests.html"
-    class="request-card"
-    id="incomingRequestsNav"
->
-    <div class="request-icon">
-        <i data-lucide="inbox"></i>
-    </div>
-
-    <div class="request-content">
-        <h3>
-            Incoming Requests
-            <span
-                id="incomingRequestBadge"
-                class="notification-badge"
-                style="display: none;"
-                aria-label="Pending incoming requests"
-            >0</span>
-        </h3>
-
-        <p>
-            View and manage requests from buyers.
-        </p>
-    </div>
-
-    <div class="request-arrow">
-        <i data-lucide="arrow-right"></i>
-    </div>
-</a>
-
         </section>
 
 
-        <!-- =========================
-             SIMPLE PURPOSE MESSAGE
-        ========================== -->
-
+        <!-- PURPOSE MESSAGE -->
         <section class="purpose-section">
 
             <div class="purpose-icon">
@@ -400,7 +303,6 @@
             </div>
 
             <div>
-
                 <h2>
                     Keep useful components in circulation.
                 </h2>
@@ -409,7 +311,6 @@
                     Buy what you need, sell what you don't,
                     and donate what can help someone else.
                 </p>
-
             </div>
 
         </section>
@@ -417,5 +318,4 @@
     </main>
 
 </body>
-
 </html>

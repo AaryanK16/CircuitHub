@@ -136,6 +136,7 @@ async function updateNotificationBadge() {
         if (count > 0) {
             badge.textContent = count > 99 ? "99+" : count;
             badge.style.display = "inline-flex";
+            CircuitHubAnimations.badge(badge);
         } else {
             badge.style.display = "none";
         }
@@ -199,6 +200,7 @@ async function updateIncomingRequestBadge() {
                 pendingCount > 99 ? "99+" : pendingCount;
 
             badge.style.display = "inline-flex";
+            CircuitHubAnimations.badge(badge);
         } else {
             badge.style.display = "none";
         }

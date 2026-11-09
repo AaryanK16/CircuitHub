@@ -1259,3 +1259,219 @@ button:focus-visible {
         animation: none !important;
     }
 }
+
+/* =========================================
+   CIRCUITHUB - REUSABLE MICRO-ANIMATIONS
+========================================= */
+
+:root {
+    --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Subtle touch feedback */
+@media (hover: none) {
+    .action-card:active,
+    .request-card:active {
+        transform: scale(0.985);
+    }
+}
+
+/* Reusable toast entrance */
+.ch-toast-enter {
+    animation: chToastEnter 250ms var(--motion-ease) both;
+}
+
+@keyframes chToastEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Reusable modal entrance */
+.ch-modal-enter {
+    animation: chModalEnter 220ms var(--motion-ease) both;
+}
+
+@keyframes chModalEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Notification badge appearance */
+.ch-badge-enter {
+    animation: chBadgeEnter 220ms var(--motion-ease) both;
+}
+
+@keyframes chBadgeEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .main-content,
+    .ch-toast-enter,
+    .ch-modal-enter,
+    .ch-badge-enter {
+        animation: none !important;
+    }
+}
+/* =========================================
+   CIRCUITHUB — ADVANCED MOTION SYSTEM
+========================================= */
+
+:root {
+    --ch-motion: cubic-bezier(0.2, 0.75, 0.25, 1);
+    --ch-motion-fast: 180ms;
+    --ch-motion-normal: 350ms;
+}
+
+/* Page entrance */
+.main-content {
+    animation: chPageEnter 650ms var(--ch-motion) both;
+}
+
+@keyframes chPageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Premium card hover */
+.action-card,
+.request-card {
+    transform-style: preserve-3d;
+    transition:
+        transform 350ms var(--ch-motion),
+        box-shadow 350ms var(--ch-motion),
+        border-color 350ms var(--ch-motion);
+}
+
+.action-card:hover {
+    transform: translateY(-7px) scale(1.015);
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.10);
+}
+
+.request-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Icon movement */
+.action-card .action-icon {
+    transition: transform 400ms var(--ch-motion);
+}
+
+.action-card:hover .action-icon {
+    transform: translateY(-3px) scale(1.10) rotate(-4deg);
+}
+
+/* Button press feedback */
+button,
+.action-link,
+.nav-item {
+    transition:
+        transform 180ms var(--ch-motion),
+        background-color 220ms ease,
+        box-shadow 220ms ease;
+}
+
+button:active,
+.action-link:active {
+    transform: scale(0.96);
+}
+
+/* Sidebar active feedback */
+.nav-item.active {
+    animation: chNavActive 350ms var(--ch-motion);
+}
+
+@keyframes chNavActive {
+    0% { transform: translateX(-5px); }
+    65% { transform: translateX(2px); }
+    100% { transform: translateX(0); }
+}
+
+/* Badge entrance */
+.ch-badge-pop {
+    animation: chBadgePop 450ms var(--ch-motion);
+}
+
+@keyframes chBadgePop {
+    0% { transform: scale(0.5); opacity: 0; }
+    65% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Ripple effect */
+.ch-ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: chRipple 550ms ease-out;
+    background: rgba(255, 255, 255, 0.35);
+    pointer-events: none;
+}
+
+@keyframes chRipple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Scroll reveal */
+.ch-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 650ms var(--ch-motion),
+        transform 650ms var(--ch-motion);
+}
+
+.ch-reveal.ch-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.action-card.ch-reveal.ch-visible:hover {
+    transform: translateY(-7px) scale(1.015);
+}
+
+.request-card.ch-reveal.ch-visible:hover {
+    transform: translateY(-4px);
+}
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
